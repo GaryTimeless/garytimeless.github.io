@@ -36,7 +36,8 @@ h1, h2, h3 { font-family: var(--heading, system-ui); line-height: 1; text-wrap: 
 p + p { margin-top: .8rem; }
 .wrap { width: min(100% - 2 * var(--gutter, 5vw), var(--width, 1180px)); margin-inline: auto; }
 .header-inner { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: .65rem 2rem; }
-.brand { display: block; line-height: 1.22; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .7rem; line-height: 1.22; text-decoration: none; }
+.brand-logo { width: 52px; height: 58px; object-fit: contain; background: white; border-radius: 4px; padding: 3px; flex: none; }
 .brand b { display: block; font-family: var(--heading); font-size: 1.55rem; }
 .brand span { display: block; font-size: .79rem; margin-top: .2rem; }
 nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.85rem, 3vw, 2.85rem); }
@@ -99,3 +100,9 @@ dialog p { margin: 1rem 0; }
   .contact-inner { grid-template-columns: 1fr; }
   h1, h2, h3 { text-wrap: initial; }
 }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .8rem; }
+.gallery-grid a { display: block; overflow: hidden; }
+.gallery-grid img { aspect-ratio: 1; width: 100%; height: auto; object-fit: cover; transition: transform .2s ease; }
+.gallery-grid a:hover img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .gallery-grid img { transition: none; } }
