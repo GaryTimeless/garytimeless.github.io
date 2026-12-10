@@ -1,0 +1,42 @@
+.heft {
+  --ink: #283a25;
+  --paper: #f7f0dc;
+  --body: "DM Sans", sans-serif;
+  --heading: Bricolage, system-ui, sans-serif;
+  --button: #293d27;
+  --button-text: #fff8df;
+  --width: 1210px;
+}
+.heft .header-inner { border-bottom: 1px solid #8e9374; }
+.heft .brand b { font-weight: 800; letter-spacing: -.045em; }
+.heft .hero { padding-block: clamp(2.4rem, 6vw, 5.3rem); display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(1rem, 5vw, 6rem); align-items: center; }
+.heft .hero h1 { font-size: clamp(4rem, 9.5vw, 10.1rem); line-height: .8; font-weight: 800; letter-spacing: -.093em; margin: 1.25rem 0 1.7rem; }
+.heft .hero h1 em { font-family: Fraunces, Georgia, serif; color: #8c431f; font-weight: 680; letter-spacing: -.09em; }
+.heft .hero-copy > p:not(.eyebrow) { max-width: 25rem; font-size: clamp(1.05rem, 1.65vw, 1.35rem); }
+.heft .hero-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.4rem; }
+.heft .button { border-radius: 2rem; }
+.heft .secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.heft .field-photo { position: relative; width: min(100% - 1rem, 505px); margin-inline: auto; }
+.heft .hero-photo { aspect-ratio: 1.06; object-fit: cover; object-position: 63% 45%; border-radius: 48% 48% 9px 9px / 52% 52% 9px 9px; box-shadow: .65rem .6rem 0 #e7bd60; }
+.heft .stamp { position: absolute; width: clamp(72px, 8vw, 118px); aspect-ratio: 1; height: auto; object-fit: contain; padding: 5px 13px; border: 2px solid #283a25; border-radius: 50%; background: #fff; top: 3%; right: 1%; transform: rotate(12deg); }
+.heft .field-photo > p { font-size: .84rem; margin: 1.24rem 0 0 .4rem; font-weight: 650; }
+.heft .offers { border-top: 1px solid #8e9374; padding-top: clamp(2.3rem, 5vw, 4rem); }
+.heft .offer-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.8vw, 2.4rem); margin-top: 1.8rem; }
+.heft .offer { background: #e1e6c6; display: grid; grid-template-columns: 1fr; align-content: start; border: 1px solid #929c75; border-radius: 12px; overflow: clip; }
+.heft .offer.geburtstag { background: #f0d28e; border-color: #b19d67; }
+.heft .offer-photo { height: clamp(150px, 20vw, 265px); }
+.heft .offer-copy { padding: clamp(1.1rem, 3vw, 2.15rem); }
+.heft .section-title h2 { font-weight: 800; }
+.heft .detail-photo { height: clamp(170px, 27vw, 385px); }
+.heft .detail-photo img { height: 100%; object-fit: cover; object-position: 50% 54%; }
+.heft .profile { display: grid; grid-template-columns: .74fr 1.15fr; align-items: center; gap: clamp(1.55rem, 7vw, 7rem); }
+.heft .profile-photo { aspect-ratio: 1.12; order: 2; border: 8px solid #fff9e9; box-shadow: 1px 3px 0 #d9c99e; border-radius: .2rem; }
+.heft .profile-photo img { object-position: center 43%; }
+.heft .contact { background: #283a25; color: #fff5d9; }
+.heft .contact address { font-size: 1.13rem; }
+@media (max-width: 700px) {
+  .heft .hero, .heft .profile, .heft .offer-list { grid-template-columns: 1fr; }
+  .heft .hero { gap: 2.1rem; }
+  .heft .field-photo { width: min(100% - 1.3rem, 450px); }
+  .heft .hero-photo { aspect-ratio: 1.25; }
+}

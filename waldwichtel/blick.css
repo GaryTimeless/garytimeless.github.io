@@ -1,0 +1,47 @@
+.blick {
+  --ink: #edf0e3;
+  --paper: #18251e;
+  --body: "DM Sans", sans-serif;
+  --heading: Fraunces, Georgia, serif;
+  --button: #e6ecab;
+  --button-text: #202b1c;
+  --focus: #e6ecab;
+  --width: 1220px;
+}
+.blick .site-header { background: #18251e; }
+.blick .brand b { font-weight: 580; }
+.blick .brand span { color: #ccd6c4; }
+.blick .hero { min-height: clamp(540px, 71vh, 810px); display: grid; align-items: end; position: relative; isolation: isolate; background: #172019; }
+.blick .hero-photo { position: absolute; z-index: -2; inset: 0; height: 100%; object-fit: cover; object-position: center 46%; }
+.blick .hero::after {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, #0d180fd9 0%, #0d180f8f 40%, #0d180f0a 78%), linear-gradient(0deg,#101911bc 0%,transparent 60%);
+}
+.blick .hero-copy { padding-block: 4rem clamp(4rem, 8vh, 7rem); }
+.blick .eyebrow { color: #e6ecab; }
+.blick h1 { font-size: clamp(3.1rem, 7.3vw, 8rem); font-weight: 540; letter-spacing: -.067em; line-height: .96; text-wrap: initial; }
+.blick .hero-copy > p:not(.eyebrow) { font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
+.blick .location { position: absolute; right: 5vw; bottom: 1.75rem; border-top: 1px solid #eef0e371; padding-top: .55rem; font-size: .88rem; }
+.blick .offer-list { display: grid; grid-template-columns: 1.13fr 1fr; gap: clamp(1.35rem, 5vw, 5rem); margin-top: 2rem; }
+.blick .offer-photo { aspect-ratio: 1.8; margin-bottom: 1.3rem; }
+.blick .offer-copy { border-top: 1px solid #7d8f78; padding-top: 1.15rem; }
+.blick .offer:nth-child(2) { margin-top: clamp(0rem, 7vw, 5rem); }
+.blick .status { color: #e6ecab; }
+.blick .profile { border-top: 1px solid #7d8f78; display: grid; grid-template-columns: .85fr 1fr; gap: clamp(1.5rem, 6vw, 6rem); align-items: center; }
+.blick .profile-photo { aspect-ratio: 1.26; }
+.blick .profile-photo img { object-position: 50% 39%; }
+.blick .contact { background: #e6ecab; color: #17251b; }
+.blick .contact .eyebrow { color: inherit; }
+.blick .contact address { border-left: 1px solid #536142; padding-left: 2rem; }
+
+@media (max-width: 720px) {
+  .blick .hero { min-height: 570px; }
+  .blick .hero-photo { object-position: 59% 50%; }
+  .blick .hero::after { background: linear-gradient(0deg,#0d180ff2 2%,#0d180fc4 60%,#0d180f0d 89%); }
+  .blick .location { bottom: .8rem; }
+  .blick .offer-list, .blick .profile { grid-template-columns: 1fr; }
+  .blick .offer:nth-child(2) { margin-top: .8rem; }
+}
+@media (max-width: 650px) {
+  .blick .contact address { padding-left: 0; border-left: none; }
+}

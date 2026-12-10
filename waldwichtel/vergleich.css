@@ -1,0 +1,33 @@
+body {
+  --ink: #20352d;
+  --paper: #f5f2e7;
+  --body: "DM Sans", sans-serif;
+  --heading: Fraunces, Georgia, serif;
+  --button: #20352d;
+  --button-text: #fff9e8;
+  --width: 1240px;
+}
+.review-header { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-bottom: 1px solid #8a9985; }
+.review-header strong { font-family: var(--heading); font-size: 1.45rem; }
+.review-header span { font-size: .85rem; text-align: right; }
+.review-title { display: grid; grid-template-columns: 1.4fr .75fr; gap: 1rem 2rem; align-items: end; padding-block: clamp(2.4rem, 5vw, 4.7rem); }
+.review-title h1 { font-size: clamp(2.65rem, 6.7vw, 7rem); font-weight: 570; letter-spacing: -.076em; text-wrap: initial; line-height: .96; }
+.review-title p { max-width: 24rem; padding-bottom: .35rem; }
+.designs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.9rem, 2vw, 1.8rem); }
+.design { display: grid; grid-template-rows: auto 1fr; border: 1px solid #b2b7a5; background: #e7eadb; }
+.design:nth-child(2) { background: #f4e3b9; border-color: #b6a175; }
+.design:nth-child(3) { background: #e9e2e8; border-color: #ac9aaa; }
+.design-copy { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: .8rem; padding: clamp(1rem, 2.2vw, 1.75rem); }
+.design h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 630; letter-spacing: -.04em; }
+.design p { font-size: 1rem; }
+.preview img { height: auto; }
+.review-footer { border-top: 1px solid #8a9985; margin-top: clamp(2rem,4vw,4rem); padding-block: 1.2rem 2.8rem; }
+.review-footer p + p { font-size: .9rem; margin-top: .22rem; }
+@media (max-width: 810px) {
+  .review-title { grid-template-columns: 1fr; }
+  .designs { grid-template-columns: 1fr; }
+  .design { grid-template-columns: 1fr 1fr; grid-template-rows: auto; align-items: center; }
+}
+@media (max-width: 540px) {
+  .design { grid-template-columns: 1fr; }
+}
