@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de" data-bakery="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecdd">
+  <title>Backtage in Europa · pixelschnaps</title>
+  
+  
+  <style>:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;--paper:#f7efe0;--ink:#32201a;--muted:#685247;--line:#cbb997;--accent:#6a3429;--surface:#fffaf0;--worktop:#d3b88d;--raw:#ead7ac;--baked:#edbe77;color:var(--ink);background:var(--paper);font:16px/1.5 Avenir Next,Segoe UI,sans-serif}:root[data-bakery=de]{--paper:#edf0e3;--ink:#283029;--muted:#505d50;--line:#a7afa0;--accent:#3a5543;--surface:#f8faef;--worktop:#b6b890}*,:before,:after{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:.5rem .75rem}button:enabled,select{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.58}.bakery{max-width:66rem;margin:0 auto;padding:clamp(1rem,4vw,3rem)}.masthead,.section-title,.order-label{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;display:flex}.masthead{border-bottom:1px solid var(--line);align-items:end;margin-bottom:1.5rem;padding-bottom:1.5rem}h1,h2,h3{font-family:Georgia,serif}h1{font-size:clamp(2.1rem,6vw,4.1rem);font-weight:400;line-height:1.05}h2{font-size:1.5rem;line-height:1.2}h3{font-size:1.13rem}.masthead p{color:var(--muted);margin-top:.6rem}.picker{color:var(--muted);gap:.25rem;font-size:.88rem;display:grid}.picker select{color:var(--ink)}.game{grid-template-columns:minmax(0,1fr) minmax(15rem,20rem);align-items:start;gap:clamp(1rem,3vw,2rem);display:grid}.workbench,.orders{gap:.85rem;min-width:0;display:grid}.board{border:1px solid var(--line);background:var(--worktop);border-radius:13px;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,9px);padding:clamp(.35rem,1.2vw,.75rem);display:grid}.tile{align-content:center;justify-items:center;width:100%;min-width:0;min-height:clamp(64px,9vw,90px);padding:.2rem;font-size:clamp(.68rem,2.4vw,.86rem);line-height:1.14;display:grid}.tile-symbol{font-size:clamp(1.05rem,4vw,2rem);line-height:1.25}.tile[data-kind=empty]{background:color-mix(in srgb, var(--worktop), var(--surface) 30%);color:var(--muted);border-style:dashed}.tile[data-kind=dough] .tile-symbol{color:#886b46}.tile[data-kind=blank],.tile[data-kind=shaped]{background:var(--raw)}.tile[data-kind=baked]{background:var(--baked)}.tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}.tile:disabled{opacity:1}.actions{flex-wrap:wrap;gap:.5rem;display:flex}.primary,#basket:not(:disabled){color:#fff;background:var(--accent);border-color:var(--accent)}.status{min-height:3rem;color:var(--muted)}.order{background:var(--surface);border:1px solid var(--line);border-radius:10px;gap:.45rem;padding:.9rem;display:grid}.order-label span{color:var(--accent);font-weight:600}.order button,.restart{justify-self:start}#score,#remaining{color:var(--accent);font-variant-numeric:tabular-nums}details{max-width:44rem;margin-top:1.3rem}summary{color:var(--accent);cursor:pointer}details p{margin-top:.55rem}@media (width<=720px){.game{grid-template-columns:1fr}}@media (width<=385px){.tile{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+  <main class="bakery">
+    <header class="masthead">
+      <div>
+        <h1>Backtage in Europa</h1>
+        <p>Ein Teig, zwei Gebäcke. Was servierst du heute?</p>
+      </div>
+      <label class="picker">Backtag
+        <select id="theme">
+          <option value="fr">Frankreich · Boulangerie</option>
+          <option value="de">Deutschland · Backstube</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="game">
+      <section class="workbench" aria-labelledby="board-title">
+        <div class="section-title">
+          <h2 id="board-title">Arbeitstisch</h2>
+          <strong id="remaining" aria-live="polite"></strong>
+        </div>
+        <div id="board" class="board" role="group" aria-label="Arbeitstisch mit 16 Feldern"></div>
+        <div class="actions" aria-label="Werkzeuge">
+          <button type="button" class="primary" id="draw">Teig aus der Schüssel holen</button>
+          <button type="button" id="shape-first"></button>
+          <button type="button" id="shape-second"></button>
+          <button type="button" id="bake">In den Ofen</button>
+        </div>
+        <p id="status" class="status" aria-live="polite">Tippe zwei gleiche Teigstücke an, um daraus einen Rohling zu machen.</p>
+      </section>
+
+      <section class="orders" aria-labelledby="orders-title">
+        <div class="section-title">
+          <h2 id="orders-title">Bestellungen</h2>
+          <span id="score" aria-live="polite"></span>
+        </div>
+        <div class="order">
+          <div class="order-label">
+            <h3>Für unterwegs</h3>
+            <span>1 Punkt</span>
+          </div>
+          <p id="single-demand"></p>
+          <button type="button" id="single">Einzelbestellung servieren</button>
+        </div>
+        <div class="order">
+          <div class="order-label">
+            <h3>Frühstückskorb</h3>
+            <span>3 Punkte</span>
+          </div>
+          <p id="basket-demand"></p>
+          <button type="button" id="basket">Korb servieren</button>
+        </div>
+        <button type="button" class="restart" id="restart">Backtag neu starten</button>
+      </section>
+    </div>
+
+    <details>
+      <summary>So spielst du</summary>
+      <p>Tippe zwei Teigstücke an, um sie zu verbinden. Wähle den Rohling und entscheide, welches Gebäck du daraus formst. Wähle das geformte Stück und schiebe es in den Ofen. Fertiges Gebäck kannst du für eine Bestellung servieren.</p>
+      <p>Holen, Verbinden, Formen, Backen und Servieren kosten je eine Aktion. Auf ein leeres Feld umräumen ist kostenlos. Mit dem Korb oder nach sechs Aktionen endet der Backtag. Ein Wechsel der Backstube startet eine neue Runde.</p>
+    </details>
+  </main>
+
+<script>function e(){let e=Array(16).fill(null);return e[5]=`dough`,e[10]=`baked-first`,{board:e,remaining:6,single:!1,basket:!1}}function t(e){return e.basket||e.remaining===0}function n(e){return Number(e.single)+3*Number(e.basket)}function r(e,n){return t(e)||!e.board.includes(`baked-first`)?!1:n===`single`?!e.single:e.board.includes(`baked-second`)}function i(e,n){if(t(e))return null;let i=[...e.board],a=()=>({...e,board:i,remaining:e.remaining-1});if(n.type===`draw`){let e=i.indexOf(null);return e===-1?null:(i[e]=`dough`,a())}if(n.type===`serve`)return r(e,n.order)?(i[i.indexOf(`baked-first`)]=null,n.order===`basket`&&(i[i.indexOf(`baked-second`)]=null),{...a(),[n.order]:!0}):null;let o=i[n.source];if(!o)return null;if(n.type===`shape`)return o===`blank`?(i[n.source]=`shaped-${n.pastry}`,a()):null;if(n.type===`bake`)return o!==`shaped-first`&&o!==`shaped-second`?null:(i[n.source]=o===`shaped-first`?`baked-first`:`baked-second`,a());let s=i[n.target];return n.source===n.target||s===void 0?null:s===null?(i[n.source]=null,i[n.target]=o,{...e,board:i}):o!==`dough`||s!==`dough`?null:(i[n.source]=null,i[n.target]=`blank`,a())}var a={fr:{first:{name:`Croissant`,symbol:`🥐`,shape:`Zum Croissant rollen`},second:{name:`Pain au Chocolat`,symbol:`🍫`,shape:`Mit Schokolade füllen`}},de:{first:{name:`Brezel`,symbol:`🥨`,shape:`Zur Brezel knoten`},second:{name:`Franzbrötchen`,symbol:`🌀`,shape:`Zum Franzbrötchen formen`}}};function o(e){let t=document.querySelector(`#${e}`);if(!t)throw Error(`Fehlendes Element: ${e}`);return t}var s=o(`theme`),c=o(`board`),l=o(`status`),u=o(`draw`),d=o(`shape-first`),f=o(`shape-second`),p=o(`bake`),m=o(`single`),h=o(`basket`),g=e(),_=null,v=g.board.map((e,t)=>{let n=document.createElement(`button`);return n.type=`button`,n.className=`tile`,n.addEventListener(`click`,()=>C(t)),c.append(n),n});function y(){return s.value===`de`?a.de:a.fr}function b(e){let{first:t,second:n}=y();switch(e){case null:return[``,``,`Leeres Feld`];case`dough`:return[`●`,`Teig`,`Ein Stück Grundteig`];case`blank`:return[`◒`,`Rohling`,`Rohling, noch frei formbar`];case`shaped-first`:return[t.symbol,t.name,`${t.name}, vor dem Backen`];case`shaped-second`:return[n.symbol,n.name,`${n.name}, vor dem Backen`];case`baked-first`:return[t.symbol,t.name,`${t.name}, fertig gebacken`];case`baked-second`:return[n.symbol,n.name,`${n.name}, fertig gebacken`]}}function x(){let{first:e,second:i}=y(),a=t(g),s=_===null?null:g.board[_];o(`remaining`).textContent=`${g.remaining} Aktionen übrig`,o(`score`).textContent=`${n(g)} ${n(g)===1?`Punkt`:`Punkte`}`,o(`single-demand`).textContent=`1 × ${e.name}`,o(`basket-demand`).textContent=`1 × ${e.name} und 1 × ${i.name}`,g.board.forEach((e,t)=>{let[n,r,i]=b(e),o=v[t];o.dataset.kind=e?.split(`-`)[0]??`empty`,o.setAttribute(`aria-label`,`Feld ${t+1}, ${i}`),o.setAttribute(`aria-pressed`,String(_===t)),o.disabled=a;let s=document.createElement(`span`);s.className=`tile-symbol`,s.textContent=n;let c=document.createElement(`span`);c.textContent=r,o.replaceChildren(s,c)}),u.disabled=a||!g.board.includes(null),d.textContent=e.shape,f.textContent=i.shape,d.disabled=f.disabled=a||s!==`blank`,p.disabled=a||!s?.startsWith(`shaped-`),m.disabled=!r(g,`single`),h.disabled=!r(g,`basket`),m.textContent=g.single?`Einzelbestellung serviert`:`Einzelbestellung servieren`,h.textContent=g.basket?`Frühstückskorb serviert`:`Korb servieren`}function S(e,n,r=null){let a=i(g,e);return a?(g=a,_=t(g)?null:r,l.textContent=g.basket?`Der Korb ist serviert. Backtag geschafft!`:g.remaining===0?`Die sechs Aktionen sind aufgebraucht. Du kannst dieselbe Runde noch einmal versuchen.`:n,x(),!0):!1}function C(e){if(_===e)_=null,l.textContent=`Wähle ein Teigstück oder einen Rohling.`;else if(_!==null&&S({type:`move`,source:_,target:e},g.board[e]===null?`Umgeräumt. Das hat keine Aktion gekostet.`:`Der Rohling ist fertig. Wähle jetzt, was daraus wird.`,e))return;else{_=g.board[e]?e:null;let t=g.board[e];l.textContent=t===`blank`?`Forme den Rohling zu einem der beiden Gebäcke.`:t?.startsWith(`shaped-`)?`Jetzt kann das Gebäck in den Ofen.`:t===`dough`?`Tippe ein zweites Teigstück an, um beide zu verbinden.`:t?`Fertiges Gebäck kannst du bei den Bestellungen servieren.`:`Tippe eine belegte Kachel an.`}x()}function w(){g=e(),_=null,document.documentElement.dataset.bakery=s.value,l.textContent=`Hole ein zweites Teigstück oder serviere das fertige Gebäck.`,x()}s.addEventListener(`change`,w),o(`restart`).addEventListener(`click`,w),u.addEventListener(`click`,()=>S({type:`draw`},`Ein neues Stück Grundteig liegt auf dem Tisch.`));for(let[e,t]of[[d,`first`],[f,`second`]])e.addEventListener(`click`,()=>{_!==null&&S({type:`shape`,source:_,pastry:t},`Geformt. Das nächste Werkzeug ist der Ofen.`,_)});p.addEventListener(`click`,()=>{_!==null&&S({type:`bake`,source:_},`Frisch aus dem Ofen. Du kannst es jetzt servieren.`)}),m.addEventListener(`click`,()=>S({type:`serve`,order:`single`},`Einzelbestellung erledigt. Für den Korb fehlt dieses Gebäck jetzt.`)),h.addEventListener(`click`,()=>S({type:`serve`,order:`basket`},``)),w();</script>
+</body>
+</html>
