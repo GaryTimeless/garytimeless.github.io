@@ -1,0 +1,284 @@
+<!doctype html><html lang="de"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bunte Tüte · Pixelschnaps</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#8edce3,#fff2ce 72%);color:#542945;font:bold 16px "Trebuchet MS",system-ui;text-align:center;min-height:100svh;display:grid;place-items:center}
+body:before{content:'';position:fixed;inset:0 0 auto;height:clamp(20px,5vh,60px);background:repeating-linear-gradient(90deg,#ea4761 0 42px,#fff3cd 42px 84px);mask:radial-gradient(21px at 50% calc(100% - 21px),black 99%,transparent) 0 100%/42px 42px repeat-x,linear-gradient(black,black) top/100% calc(100% - 20px) no-repeat}
+main{width:min(94vw,56svh,500px);position:relative;margin:4svh auto 1svh;container-type:inline-size}
+h1{font:italic 1000 13cqw/1.1 Georgia;color:#bf2456;letter-spacing:-.7cqw;margin:0;text-shadow:0 4px #fff5d5,0 6px #b15a65;-webkit-text-stroke:5px #fff5d5;paint-order:stroke}
+#place{margin:2cqw 0;font-size:3.7cqw;letter-spacing:.08em}
+button{color:inherit;font:inherit;border:0;cursor:pointer;background:#fff3d4;border-radius:20px;box-shadow:0 4px #b56351;padding:.6em .9em;touch-action:manipulation}
+button:active{transform:translateY(2px)}button:disabled{opacity:.55}
+#tray{overflow:hidden;display:grid;grid-template-columns:repeat(6,1fr);padding:2%;gap:.7%;aspect-ratio:1;border-radius:6%;background:#542945;box-shadow:0 0 0 4px #ffcf82,0 7px 0 3px #ab5047;touch-action:none;user-select:none}
+#tray button{padding:0;border-radius:22%;background:#ffe5bd;box-shadow:inset 0 -3px #eab897;touch-action:none}
+#tray button:nth-child(12n+2),#tray button:nth-child(12n+4),#tray button:nth-child(12n+6),#tray button:nth-child(12n+7),#tray button:nth-child(12n+9),#tray button:nth-child(12n+11){background:#fff5da}
+i{display:inline-block;width:100%;height:100%;vertical-align:middle;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgNjAwIDEwMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdSZWQiIGN4PSIzNSUiIGN5PSIyOCUiIHI9Ijg1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjllOTQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiNlZjUzNTAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYzYyODI4Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnUHVycGxlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM5YzI3YjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNGExNDhjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnTGVtb24iIGN4PSIzOCUiIGN5PSIzMiUiIHI9Ijg1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZkZTciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiNmZmVlNTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZjlhODI1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnQ3lhbiIgY3g9IjM4JSIgY3k9IjMwJSIgcj0iODUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2IyZWJmMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzRkZDBlMSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDgzOGYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdEb21lIiBjeD0iNDAlIiBjeT0iMzAlIiByPSI4MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZTBmN2ZhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRkZDBlMSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ0dyZWVuIiBjeD0iMzglIiBjeT0iMzAlIiByPSI4NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZGNlZGM4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjNjZiYjZhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzJlN2QzMiIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ1BpbmsiIGN4PSIzOCUiIGN5PSIyOCUiIHI9Ijg1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmY2U0ZWMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiNmNDhmYjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZWM0MDdhIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnUGlua0IiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2YwNjI5MiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNjMjE4NWIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDApIiBvcGFjaXR5PSIwLjg4Ij4KICAgIDxnIGZpbGw9InVybCgjZ1JlZCkiIHN0cm9rZT0iIzdmMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIj4KICAgICAgPGNpcmNsZSBjeD0iMzQiIGN5PSIyNCIgcj0iMTAiLz4KICAgICAgPGNpcmNsZSBjeD0iNjYiIGN5PSIyNCIgcj0iMTAiLz4KICAgICAgPGVsbGlwc2UgY3g9IjI5IiBjeT0iNTgiIHJ4PSI3IiByeT0iMTEiIHRyYW5zZm9ybT0icm90YXRlKDE4IDI5IDU4KSIvPgogICAgICA8ZWxsaXBzZSBjeD0iNzEiIGN5PSI1OCIgcng9IjciIHJ5PSIxMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDcxIDU4KSIvPgogICAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjQwIiByPSIxOSIvPgogICAgICA8ZWxsaXBzZSBjeD0iNTAiIGN5PSI3MCIgcng9IjIxIiByeT0iMTciLz4KICAgICAgPGVsbGlwc2UgY3g9IjM4IiBjeT0iODYiIHJ4PSI5IiByeT0iNiIvPgogICAgICA8ZWxsaXBzZSBjeD0iNjIiIGN5PSI4NiIgcng9IjkiIHJ5PSI2Ii8+CiAgICA8L2c+CiAgICA8Y2lyY2xlIGN4PSIzNCIgY3k9IjI0IiByPSI0LjUiIGZpbGw9IiNmZmNkZDIiIG9wYWNpdHk9IjAuOCIvPgogICAgPGNpcmNsZSBjeD0iNjYiIGN5PSIyNCIgcj0iNC41IiBmaWxsPSIjZmZjZGQyIiBvcGFjaXR5PSIwLjgiLz4KICAgIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjQ2IiByeD0iNi41IiByeT0iNSIgZmlsbD0iI2ZmY2RkMiIgb3BhY2l0eT0iMC44NSIvPgogICAgPGNpcmNsZSBjeD0iNDMiIGN5PSIzNyIgcj0iMi44IiBmaWxsPSIjNGEwZTBlIi8+CiAgICA8Y2lyY2xlIGN4PSI1NyIgY3k9IjM3IiByPSIyLjgiIGZpbGw9IiM0YTBlMGUiLz4KICAgIDxjaXJjbGUgY3g9IjUwIiBjeT0iNDQiIHI9IjIuMiIgZmlsbD0iIzRhMGUwZSIvPgogICAgPHBhdGggZD0iTTQ2IDQ4IFE1MCA1MiA1NCA0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGEwZTBlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGVsbGlwc2UgY3g9IjQxIiBjeT0iMzAiIHJ4PSI4IiByeT0iNC41IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCA0MSAzMCkiLz4KICA8L2c+CgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCwwKSI+CiAgICA8cGF0aCBkPSJNNTAgNTIgYTQgNCAwIDAgMSA4IDAgYTggOCAwIDAgMSAtMTYgMCBhMTIgMTIgMCAwIDEgMjQgMCBhMTYgMTYgMCAwIDEgLTMyIDAgYTIwIDIwIDAgMCAxIDQwIDAgYTI0IDI0IDAgMCAxIC00OCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyYTBhM2EiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTUwIDUyIGE0IDQgMCAwIDEgOCAwIGE4IDggMCAwIDEgLTE2IDAgYTEyIDEyIDAgMCAxIDI0IDAgYTE2IDE2IDAgMCAxIC0zMiAwIGEyMCAyMCAwIDAgMSA0MCAwIGEyNCAyNCAwIDAgMSAtNDggMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dQdXJwbGUpIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTUwIDUyIGE0IDQgMCAwIDEgOCAwIGE4IDggMCAwIDEgLTE2IDAgYTEyIDEyIDAgMCAxIDI0IDAgYTE2IDE2IDAgMCAxIC0zMiAwIGEyMCAyMCAwIDAgMSA0MCAwIGEyNCAyNCAwIDAgMSAtNDggMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2U5M2Q4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC43Ii8+CiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUyIiByPSIzIiBmaWxsPSIjZTFiZWU3Ii8+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDAsMCkiPgogICAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDAiIGZpbGw9InVybCgjZ0xlbW9uKSIgc3Ryb2tlPSIjYTE2MjA3IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogICAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMzIiIGZpbGw9IiNmZmY1OWQiIHN0cm9rZT0iI2Y5YTgyNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8ZyBzdHJva2U9IiNmOWE4MjUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgICA8bGluZSB4MT0iNTAiIHkxPSI1MCIgeDI9IjgwIiB5Mj0iNTAiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNTAiIHgyPSI2NSIgeTI9Ijc2Ii8+CiAgICAgIDxsaW5lIHgxPSI1MCIgeTE9IjUwIiB4Mj0iMzUiIHkyPSI3NiIvPgogICAgICA8bGluZSB4MT0iNTAiIHkxPSI1MCIgeDI9IjIwIiB5Mj0iNTAiLz4KICAgICAgPGxpbmUgeDE9IjUwIiB5MT0iNTAiIHgyPSIzNSIgeTI9IjI0Ii8+CiAgICAgIDxsaW5lIHgxPSI1MCIgeTE9IjUwIiB4Mj0iNjUiIHkyPSIyNCIvPgogICAgPC9nPgogICAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNCIgZmlsbD0iI2ZmZmRlNyIgc3Ryb2tlPSIjZjlhODI1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGVsbGlwc2UgY3g9IjM3IiBjeT0iMzMiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAzNyAzMykiLz4KICA8L2c+CgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCwwKSByb3RhdGUoLTEyIDUwIDUwKSI+CiAgICA8ZWxsaXBzZSBjeD0iNTAiIGN5PSI1OCIgcng9IjQwIiByeT0iMTUiIGZpbGw9InVybCgjZ0N5YW4pIiBzdHJva2U9IiMwMDQ5NWEiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICA8ZWxsaXBzZSBjeD0iNTAiIGN5PSI0MCIgcng9IjE3IiByeT0iMTMiIGZpbGw9InVybCgjZ0RvbWUpIiBzdHJva2U9IiMwMDQ5NWEiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGVsbGlwc2UgY3g9IjUwIiBjeT0iNTMiIHJ4PSIzNCIgcnk9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjRkYTYiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSI2MSIgcj0iMy41IiBmaWxsPSIjZmZmMTc2IiBzdHJva2U9IiNiMjg3MDQiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjY0IiByPSIzLjUiIGZpbGw9IiNmZmYxNzYiIHN0cm9rZT0iI2IyODcwNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxjaXJjbGUgY3g9IjY4IiBjeT0iNjEiIHI9IjMuNSIgZmlsbD0iI2ZmZjE3NiIgc3Ryb2tlPSIjYjI4NzA0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPGVsbGlwc2UgY3g9IjQ0IiBjeT0iMzUiIHJ4PSI3IiByeT0iNCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC43IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTUgNDQgMzUpIi8+CiAgPC9nPgoKICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MDAsMCkiPgogICAgPGVsbGlwc2UgY3g9IjMzIiBjeT0iODUiIHJ4PSIxMCIgcnk9IjUuNSIgZmlsbD0idXJsKCNnR3JlZW4pIiBzdHJva2U9IiMxYjVlMjAiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGVsbGlwc2UgY3g9IjY3IiBjeT0iODUiIHJ4PSIxMCIgcnk9IjUuNSIgZmlsbD0idXJsKCNnR3JlZW4pIiBzdHJva2U9IiMxYjVlMjAiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGNpcmNsZSBjeD0iNTAiIGN5PSI2MCIgcj0iMjciIGZpbGw9InVybCgjZ0dyZWVuKSIgc3Ryb2tlPSIjMWI1ZTIwIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjM2IiBjeT0iMzMiIHI9IjExIiBmaWxsPSJ1cmwoI2dHcmVlbikiIHN0cm9rZT0iIzFiNWUyMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjMzIiByPSIxMSIgZmlsbD0idXJsKCNnR3JlZW4pIiBzdHJva2U9IiMxYjVlMjAiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgPGNpcmNsZSBjeD0iMzYiIGN5PSIzMSIgcj0iNi41IiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjMxIiByPSI2LjUiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxjaXJjbGUgY3g9IjM2IiBjeT0iMzIiIHI9IjMiIGZpbGw9IiMxYjFiMWIiLz4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iMzIiIHI9IjMiIGZpbGw9IiMxYjFiMWIiLz4KICAgIDxjaXJjbGUgY3g9IjM3IiBjeT0iMzEiIHI9IjEiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxjaXJjbGUgY3g9IjY1IiBjeT0iMzEiIHI9IjEiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxwYXRoIGQ9Ik0zOSA2NCBRNTAgNzMgNjEgNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFiNWUyMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjMyIiBjeT0iNjAiIHI9IjQuNSIgZmlsbD0iI2ZmOGE4MCIgb3BhY2l0eT0iMC41NSIvPgogICAgPGNpcmNsZSBjeD0iNjgiIGN5PSI2MCIgcj0iNC41IiBmaWxsPSIjZmY4YTgwIiBvcGFjaXR5PSIwLjU1Ii8+CiAgICA8ZWxsaXBzZSBjeD0iNDAiIGN5PSI0OCIgcng9IjEwIiByeT0iNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4zNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDQwIDQ4KSIvPgogIDwvZz4KCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAwLDApIj4KICAgIDxwYXRoIGQ9Ik0xNiA2MiBDMTYgODIgMzQgODggNTAgODggQzY2IDg4IDg0IDgyIDg0IDYyIEM4NCA1NyAxNiA1NyAxNiA2MiBaIiBmaWxsPSJ1cmwoI2dQaW5rQikiIHN0cm9rZT0iI2FkMTQ1NyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cGF0aCBkPSJNMTIgNTIgUTIwIDQ2IDI4IDUyIFQ0NCA1MiBUNjAgNTIgVDc2IDUyIFQ5MiA1MiBMOTIgNjAgUTg0IDY2IDc2IDYwIFQ2MCA2MCBUNDQgNjAgVDI4IDYwIFQxMiA2MCBaIiBmaWxsPSIjZmZmMGY2IiBzdHJva2U9IiNmNDhmYjEiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBkPSJNMTYgNTAgQzE2IDMwIDM0IDI0IDUwIDI0IEM2NiAyNCA4NCAzMCA4NCA1MCBDODQgNTUgMTYgNTUgMTYgNTAgWiIgZmlsbD0idXJsKCNnUGluaykiIHN0cm9rZT0iI2FkMTQ1NyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8ZWxsaXBzZSBjeD0iMzgiIGN5PSIzNCIgcng9IjExIiByeT0iNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC42IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMzggMzQpIi8+CiAgPC9nPgo8L3N2Zz4=) var(--x) center/600% 100% no-repeat;pointer-events:none}
+#tray .sel,#tray .tip{outline:4px solid #fff;z-index:1;background:#66dccc!important}
+.tip i{animation:pulse .65s infinite alternate}@keyframes pulse{to{transform:scale(.76)}}
+.pop i{transition:.18s;transform:scale(0) rotate(45deg)}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:3.8cqw}
+header{margin:3cqw 0;background:#fff7e2;border-radius:4cqw;padding:1cqw 3cqw;box-shadow:0 3px #e0a570;font-size:4cqw}
+header i{width:10cqw;height:10cqw}#orders{display:flex;gap:2cqw}small{font-size:3cqw}
+#msg{font-size:3.7cqw;min-height:2.6em;display:grid;align-items:center;margin:3cqw 0 1cqw}
+footer button:first-child,dialog button{background:#be2356;color:white;box-shadow:0 4px #811e45}
+dialog{background:#fff6dd;color:inherit;border:6px solid #ffbd71;border-radius:28px;max-width:min(91vw,370px);padding:25px}dialog::backdrop{background:#35173199}dialog button{margin:6px}
+#town{position:fixed;bottom:0;width:100%;z-index:-1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-aspect-ratio: 5/4) and (max-height: 640px){main{width:min(46vw,82svh);margin-left:48vw}h1,#place,header,footer,#msg{position:absolute;left:-100%;width:92%}h1{top:7%}#place{top:25%}header{top:36%}#msg{top:55%;background:#fff7e2;border-radius:20px;padding:2%}footer{top:80%}}
+</style>
+<svg id="town" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg"><defs>
+<pattern id="houses" width="160" height="230" patternUnits="userSpaceOnUse"><path fill="#f3a681" d="M0 230V67L40 19 80 67V230"/><path fill="#ffda91" d="M80 230V97L116 45 160 97V230"/><path fill="none" stroke="#985268" stroke-width="10" d="M0 68L40 19 80 68M80 95L116 45 160 95"/><path stroke="#fff4d3" stroke-width="16" stroke-dasharray="23 20" d="M23 79v132m32 0V79m48 42v95m32 0v-95"/></pattern></defs>
+<path fill="#84c9ac" d="M0 70Q200 240 390 120T750 180T1200 55V460H0"/>
+<g fill="#855378" id="landmark"></g>
+<path fill="url(#houses)" d="M0 230h1200v230H0z"/><path fill="#5aafba" d="M0 392h1200v68H0z"/><path stroke="#bceadf" stroke-width="5" stroke-dasharray="35 30 55 42" d="M0 410h1200M22 433h1180"/></svg>
+<main><h1>Bunte Tüte</h1><div id="place"></div>
+<header><div id="orders"></div><div id="score"></div></header>
+<div id="tray"></div><div role="status" id="msg"></div>
+<footer><button id="hint">✦ Tipp</button><button id="undo">↶ Zurück</button><button id="reset">Neu</button><button id="help">?</button></footer></main>
+<dialog id="box"></dialog>
+<script>
+"use strict";
+const N = 6, SZ = 36, T = 6;
+
+function rng(seed) {
+  let a = (seed >>> 0) ^ 0x9E3779B9;
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+// All indices that would be removed by match rules.
+function findRemoved(b) {
+  const rm = new Uint8Array(SZ);
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N;) {
+      const v = b[r * N + c]; let e = c + 1;
+      while (e < N && b[r * N + e] === v) e++;
+      if (e - c >= 3) {
+        for (let k = c; k < e; k++) rm[r * N + k] = 1;
+        if (e - c >= 4) {
+          const m = c + ((e - c) >> 1);
+          for (let i = 0; i < N; i++) { rm[i * N + m] = 1; rm[r * N + i] = 1; }
+        }
+      }
+      c = e;
+    }
+  }
+  for (let c = 0; c < N; c++) {
+    for (let r = 0; r < N;) {
+      const v = b[r * N + c]; let e = r + 1;
+      while (e < N && b[e * N + c] === v) e++;
+      if (e - r >= 3) {
+        for (let k = r; k < e; k++) rm[k * N + c] = 1;
+        if (e - r >= 4) {
+          const m = r + ((e - r) >> 1);
+          for (let i = 0; i < N; i++) { rm[m * N + i] = 1; rm[i * N + c] = 1; }
+        }
+      }
+      r = e;
+    }
+  }
+  const out = [];
+  for (let i = 0; i < SZ; i++) if (rm[i]) out.push(i);
+  return out;
+}
+
+// Gravity + seeded refill. Does not mutate b.
+function refill(b, removed, rnd) {
+  const out = b.slice(), rm = new Uint8Array(SZ);
+  for (const i of removed) rm[i] = 1;
+  for (let c = 0; c < N; c++) {
+    let w = N - 1;
+    for (let r = N - 1; r >= 0; r--) {
+      const i = r * N + c;
+      if (!rm[i]) { out[w * N + c] = b[i]; w--; }
+    }
+    for (; w >= 0; w--) out[w * N + c] = (rnd() * T) | 0;
+  }
+  return out;
+}
+
+function moves(b) {
+  const res = [];
+  const ok = (i, j) => {
+    if (b[i] === b[j]) return;
+    const t = b.slice(); t[i] = b[j]; t[j] = b[i];
+    if (findRemoved(t).length) res.push([i, j]);
+  };
+  for (let i = 0; i < SZ; i++) {
+    if (i % N !== N - 1) ok(i, i + 1);
+    if (i < 30) ok(i, i + N);
+  }
+  return res;
+}
+
+// Deterministic valid board: no matches, at least one legal move.
+function makeBoard(rnd) {
+  for (let g = 0; g < 10000; g++) {
+    const b = [];
+    for (let i = 0; i < SZ; i++) b[i] = (rnd() * T) | 0;
+    let k = 0;
+    for (; k < 200; k++) {
+      const rm = findRemoved(b);
+      if (!rm.length) break;
+      for (const i of rm) b[i] = (rnd() * T) | 0;
+    }
+    if (k < 200 && !findRemoved(b).length && moves(b).length) return b;
+  }
+  return [0, 1, 0, 0, 4, 5,
+          1, 2, 3, 4, 5, 0,
+          2, 3, 4, 5, 0, 1,
+          3, 4, 5, 0, 1, 2,
+          4, 5, 0, 1, 2, 3,
+          5, 0, 1, 2, 3, 4];
+}
+
+function start(seed) {
+  return makeBoard(rng(seed));
+}
+
+function play(board, a, b, seed) {
+  if (!Array.isArray(board) || board.length !== SZ) return null;
+  for (let i = 0; i < SZ; i++) {
+    const v = board[i];
+    if (!Number.isInteger(v) || v < 0 || v >= T) return null;
+  }
+  if (!Number.isInteger(a) || !Number.isInteger(b)) return null;
+  if (a < 0 || a >= SZ || b < 0 || b >= SZ || a === b || board[a] === board[b]) return null;
+  const lo = a < b ? a : b, hi = a < b ? b : a;
+  if (!((hi === lo + 1 && lo % N !== N - 1) || hi === lo + N)) return null;
+
+  const rnd = rng(seed);
+  let cur = board.slice();
+  const t = cur[a]; cur[a] = cur[b]; cur[b] = t;
+
+  let removed = findRemoved(cur);
+  if (!removed.length) return null;
+
+  const frames = [];
+  while (removed.length) {
+    const before = cur.slice();
+    cur = refill(cur, removed, rnd);
+    frames.push({ before: before, removed: removed, after: cur.slice() });
+    removed = findRemoved(cur);
+  }
+  if (!moves(cur).length) cur = makeBoard(rnd);
+  return { board: cur, frames: frames };
+}
+;
+(()=>{
+const $=id=>document.getElementById(id), tray=$('tray'), box=$('box'), key='buntetuete-v1'
+const names=['Bärchen','Lakritz','Zitrone','Ufo','Frosch','Macaron']
+const goals=[{0:3},{0:6,3:3},{0:9,1:6},{5:6},{5:6,2:6},{5:9,4:6,0:3}]
+const fresh=l=>({l,b:start([101,119,123,132,144,166][l]),left:{...goals[l]},n:0})
+let hints=[];let s=fresh(0), last=null, busy=false, pick=-1, drag
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+const won=()=>Object.values(s.left).every(n=>!n)
+const icon=t=>'<i style="--x:'+t*20+'%"></i>'
+const par=()=>[2,5,9,4,8,12][s.l]
+const promptText=()=>s.n?'Vier in einer Reihe räumen ein Kreuz ab!':'Tausche Nachbarn. Bilde Reihen aus mindestens 3 gleichen Süßigkeiten.'
+function draw(msg=promptText(),b=s.b,mark=[]){
+ $('place').textContent=(s.l<3?'Bonn · Rheinufer':'Paris · Seine')+'  ✦  Tüte '+(s.l+1)+'/6'
+ $('landmark').innerHTML=s.l<3?'<path d="M92 310V135L115 40 138 135V197H188V135L211 40 234 135V310Z M143 216V115L163 8 183 115V216Z"/>':'<path fill-rule="evenodd" d="M158 0H164Q165 210 260 316H62Q157 210 158 0M125 245H197L161 150Z"/><path d="M111 194h100v12H111z"/>'
+ $('orders').innerHTML=Object.entries(s.left).map(([t,n])=>'<span aria-label="'+names[t]+'">'+icon(t)+' '+(n||'✓')+'</span>').join('')
+ $('score').innerHTML=s.n+(s.n===1?' Zug':' Züge')+'<br><small>★ bis '+par()+' Züge</small>'
+ $('msg').textContent=msg
+ $('undo').disabled=!last
+ Array.from(tray.children).forEach((el,j)=>{
+ el.className=mark.includes(j)?'pop':pick===j?'sel':hints.includes(j)?'tip':''
+ el.innerHTML=icon(b[j])
+ el.setAttribute('aria-label',names[b[j]]+' '+(1+Math.floor(j/6))+', '+(1+j%6))
+ })
+}
+function modal(title,text,action,fn,cancel=true){
+ box.innerHTML='<h2>'+title+'</h2><p>'+text+'</p><button>'+action+'</button>'+(cancel?'<button>Weiter</button>':'')
+ box.oncancel=e=>{if(!cancel)e.preventDefault()}
+ box.children[2].onclick=()=>{box.close();fn()}
+ if(cancel)box.children[3].onclick=()=>box.close()
+ box.showModal()
+}
+function restart(l){last=null;hints=[];pick=-1;s=fresh(l);save();draw()}
+function finish(){
+ if(!won())return
+ modal((s.n<=par()?'★ ':'')+(s.l===5?'Beide Städte geschafft!':'Tüte voll!'),['1922 erfand Hans Riegel in Bonn den Tanzbären aus Fruchtgummi.','Die nächste Tüte braucht auch Lakritz.','Auf nach Paris! Dort warten bunte Macarons.','Zwei Schalen und eine cremige Mitte ergeben ein Macaron.','Nur noch eine Bestellung!','Alle sechs Tüten sind gepackt.'][s.l],s.l===5?'Neue Reise':s.l===2?'Nach Paris':'Nächste Tüte',()=>restart((s.l+1)%6),false)
+}
+const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms))
+const attempt=(a,b)=>play(s.b,a,b,777+s.l*10000+s.n)
+async function swap(a,b){
+ hints=[];pick=-1
+ const r=attempt(a,b)
+ if(!r)return draw('Keine Reihe. Versuch es noch mal oder tippe auf „Tipp“.')
+ tray.ariaBusy='true';busy=true;last=s;s={...s,left:{...s.left},n:s.n+1,b:r.board}
+ let count=0
+ for(const f of r.frames){
+ draw('Treffer!',f.before)
+ if(!count&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(const [to,from] of [[a,b],[b,a]]){
+     const x=tray.children[to], y=tray.children[from]
+     x.animate([{transform:'translate('+(y.offsetLeft-x.offsetLeft)+'px,'+(y.offsetTop-x.offsetTop)+'px)'},{transform:'none'}],145)
+   }
+ }
+ await wait(160)
+ for(const j of f.removed){let t=f.before[j];if(s.left[t])s.left[t]--}
+ draw(++count>1?count+'× Kette!':'Ab in die Tüte!',f.before,f.removed);await wait(220)
+ draw('Nachschub!',f.after)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(let c=0;c<6;c++){
+     let gaps=0
+     for(let j=30+c;j>=0;j-=6){
+       if(f.removed.includes(j)){gaps++;continue}
+       if(gaps)fall(j+6*gaps,gaps)
+     }
+     for(let k=0;k<gaps;k++)fall(c+6*k,gaps)
+   }
+   function fall(j,n){
+     tray.children[j].firstChild.animate([{transform:'translateY(-'+100*n+'%)',opacity:.25},{transform:'none',opacity:1}],{duration:195,easing:'ease-out'})
+   }
+ }
+ await wait(200)
+ }
+ save();tray.ariaBusy='false';busy=false;draw(count>1?count+'× Kette!':promptText());finish()
+}
+function select(j){
+ if(busy)return
+ if(pick===j)pick=-1
+ else if(pick!==-1&&Math.abs(j%6-pick%6)+Math.abs((j/6|0)-(pick/6|0))===1)return swap(pick,j)
+ else pick=j
+ draw(pick<0?promptText():'Tippe auf ein Feld direkt daneben.')
+}
+for(let j=0;j<36;j++){
+ let el=document.createElement('button');tray.append(el)
+ el.onpointerdown=e=>{if(!busy){drag=[j,e.clientX,e.clientY];el.setPointerCapture(e.pointerId)}}
+ el.onpointercancel=()=>drag=null
+ el.onpointerup=e=>{
+ if(!drag||busy)return
+ let x=e.clientX-drag[1],y=e.clientY-drag[2];drag=null
+ if(Math.max(Math.abs(x),Math.abs(y))<14)return select(j)
+ let d=Math.abs(x)>Math.abs(y)?Math.sign(x):6*Math.sign(y)
+ if(j+d>=0&&j+d<36&&Math.abs(j%6-(j+d)%6)<=1)swap(j,j+d)
+ }
+ el.onclick=e=>{if(!e.detail)select(j)}
+}
+$('hint').onclick=()=>{
+ if(busy)return
+ hints=[];pick=-1
+ let best=-1,pair
+ for(const p of moves(s.b)){
+ const left={...s.left};let score=0
+ for(const f of attempt(...p).frames)for(const j of f.removed){
+ const t=f.before[j];score+=.001;if(left[t]){left[t]--;score++}
+ }
+ if(score>best){best=score;pair=p}
+ }
+ draw('Tausche die zwei markierten Felder. '+(best>=1?'Das hilft deiner Tüte!':'So kommt Bewegung ins Feld.'))
+ hints=pair;pair.forEach(j=>tray.children[j].className='tip')
+}
+$('undo').onclick=()=>{if(!busy&&last){s=last;last=null;hints=[];pick=-1;save();draw()}}
+$('reset').onclick=()=>{if(!busy)modal('Diese Tüte leeren?','Du bleibst in deiner Stadt.','Neu starten',()=>restart(s.l))}
+$('help').onclick=()=>{if(!busy)modal('So geht’s','Oben siehst du, was noch fehlt. Wische eine Süßigkeit zum Nachbarfeld oder tippe beide an. Sammle 3 gleiche in einer Reihe oder Spalte. Ab 4 räumst du zusätzlich eine Zeile und eine Spalte ab. Für schnelle Lösungen gibt es einen Stern. Du hast immer so viele Züge, wie du brauchst.','Verstanden',()=>{},false)}
+draw();finish()
+})()
+
+</script></html>
