@@ -119,6 +119,21 @@ dialog button{margin:4px}
  nav{margin-bottom:5px}.slot{height:28px}.slot img{height:29px}
  .stub{gap:6px}
 }
+#trip{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.lane{position:absolute;height:55px;box-shadow:0 3px 6px #0004;background:#344850;border:2px solid #d6c9a9;border-radius:12px}
+.lane:after{content:'';position:absolute;inset:48% 6px auto;border-top:2px dashed #fff8}
+.shuttle{position:absolute;top:-60px;left:-30px;width:60px;height:120px;display:grid;place-items:center;filter:drop-shadow(0 4px 3px #00181eb3)}
+.bodywork{width:60px;height:120px;position:absolute}
+.shuttle .mark{position:relative;width:35px;height:35px}
+.pass.boarding{position:relative;z-index:7;box-shadow:0 0 0 3px #fff3bd,0 6px 12px #50361354}
+.receipt,.riders{position:absolute;transform:translate(-50%,-50%)}
+.riders{width:48px;height:29px;object-fit:cover;object-position:50% 34%;background:#c9ebef;border:2px solid #142b36;border-radius:7px;box-shadow:0 0 0 1px #fff3cb99}
+.atStop #later{visibility:hidden}
+.atStop .pass:not(.boarding){transform:scale(.94);transform-origin:top}
+.receipt{color:#154a3c;text-align:center;font-size:clamp(13px,3vw,18px)}
+.receipt small{display:block;color:#19363c}
+#later{min-height:26px}
+@media(max-width:760px){#later{min-height:21px}}
 </style>
 <main id="dest"><div class="kicker">PIXELSCHNAPS</div><h1>Fernweh</h1><p>In welcher Stadt fährst du heute?</p><div id="choices"></div></main>
 <main id="game" hidden>
@@ -141,14 +156,17 @@ function blocker(r     ,s      ,i       ){
    if(k!==undefined)return k
  }
 }
-function drive(r     ,s      ,i       )           {
+                                              
+function drive(r     ,s      ,i       ,events            )           {
  if(!s.lot.includes(i)||blocker(r,s,i)!==undefined)return null
  const n={lot:s.lot.filter(j=>i!==j),q:s.q.slice(),bays:[...s.bays,i]}
  while(n.bays.length){
   const k=n.bays.findIndex(j=>ready(r,n).includes(r.cars[j].t))
   if(k<0)break
   const j=n.bays.splice(k,1)[0]
-  n.q.splice(n.q.indexOf(r.cars[j].t),1)
+  const position=n.q.indexOf(r.cars[j].t)
+  events?.push({vehicle:j,position})
+  n.q.splice(position,1)
  }
  return n.bays.length>2?null:n
 }
@@ -405,9 +423,13 @@ function begin(n       ,resume=false){
  el('poster').innerHTML='<h2>Fernweh</h2>'
  draw()
 }
-function draw(message=''){
+function drawQueue(s      ){
  const yes=ready(r,s)
  el('queue').innerHTML='<div class="between"><strong>'+(yes.length>1?'Beide dürfen los':'Zuerst links')+'</strong><span>'+(8-s.q.length)+' / 8 Gruppen</span></div><div class="pair">'+s.q.slice(0,2).map((t,j)=>'<div class="pass '+(j<yes.length?'now':'')+'"><div class="people"><img alt="" src="'+art['pax'+t]+'">'+badge(t)+'</div><small>'+names[t]+'</small><b>'+label(t)+'</b></div>').join('')+'</div><div id="later">'+(s.q.length>2?'<span>Danach</span>'+s.q.slice(2).map(badge).join(''):'')+'</div>'
+}
+function draw(message=''){
+ const yes=ready(r,s)
+ drawQueue(s)
  el('bays').innerHTML='<strong>Warteplätze</strong>'+[0,1].map(k=>'<div class="slot">'+(s.bays[k]===undefined?'frei':'<img alt="" src="'+car(s.bays[k])+'">'+badge(r.cars[s.bays[k]].t))+'</div>').join('')
  el('lot').innerHTML=s.lot.map(i=>{
  const v=r.cars[i],hor=v.d%2,a=Math.min(...cells(v))
@@ -421,23 +443,129 @@ function mark(i       ,kind       ,text       ){
  document.querySelectorAll('.car').forEach(b=>b.classList.remove('stop','glow'))
  el('v'+i).classList.add(kind);el('tip').textContent=text
 }
+// Display exactly the boarding sequence produced by drive(), including waiting vehicles.
+                                
+function center(node        )      {
+ const b=node.getBoundingClientRect()
+ return {x:b.left+b.width/2,y:b.top+b.height/2}
+}
+function motion(node            ,frames           ,duration       ,easing='ease-in-out'){
+ return node.animate(frames,{duration,easing,fill:'forwards'}).finished
+}
+async function showTrip(i       ,next      ,events           ){
+ const layer=document.createElement('div')
+ layer.id='trip';layer.setAttribute('aria-hidden','true')
+ document.body.append(layer)
+ const lot=el('lot').getBoundingClientRect()
+ const queue=el('queue').getBoundingClientRect()
+ const lane=document.createElement('div')
+ lane.className='lane'
+ Object.assign(lane.style,{left:queue.left+'px',top:queue.bottom-39+'px',width:queue.width+'px'})
+ if(events.length){layer.append(lane);el('queue').classList.add('atStop')}
+ const q=s.q.slice()
+ const source=el('v'+i)
+ const slots=Array.from(document.querySelectorAll             ('.slot'))
+ const fromGrid=async(j       ,end      ,park        )=>{
+  const direct=i===j
+  const origin=direct?source:slots[s.bays.indexOf(j)]
+  const start=center(origin),v=r.cars[j]
+  const bus=document.createElement('div')
+  bus.className='shuttle'
+  bus.innerHTML='<img class="bodywork" src="'+car(j)+'">'+badge(v.t)
+  layer.append(bus)
+  origin.style.visibility='hidden'
+  const facing=direct?v.d:0
+  const angle=(a       ,b       )=>a+((b-a+540)%360-180)
+  let rotation=facing*90
+  const at=(p      ,deg       ,size       )=>{
+   rotation=angle(rotation,deg)
+   return {transform:'translate('+p.x+'px,'+p.y+'px) rotate('+rotation+'deg) scale('+size+')'}
+  }
+  const route           =[at(start,rotation,direct?lot.width/300:.36)]
+  if(direct){
+   const edge={x:dx[v.d]===0?start.x:dx[v.d]>0?lot.right:lot.left,y:dy[v.d]===0?start.y:dy[v.d]>0?lot.bottom:lot.top}
+   const side=start.x<lot.left+lot.width/2?lot.left+10:lot.right-10
+   const vertical=dy[v.d]!==0
+   const dist=Math.hypot(edge.x-start.x,edge.y-start.y)
+   const fitX=(x       )=>Math.max(14,Math.min(innerWidth-14,x))
+   route.push({...at(edge,rotation,.77),offset:Math.min(.48,.16+dist/lot.width*.37)})
+   if(v.d===2)route.push(at({x:fitX(side),y:lot.bottom-2},side<start.x?270:90,.69))
+   if(v.d!==0)route.push(at({x:fitX(vertical?side:edge.x),y:lot.top+12},0,.64))
+   if(!park&&queue.right<lot.left){
+    route.push(at({x:lot.left-2,y:lot.top-8},270,.68))
+   }
+  }
+  const prevX=direct?(queue.right<lot.left?lot.left:dx[v.d]===0?start.x:dx[v.d]>0?lot.right:lot.left):start.x
+  const sign=end.x<prevX?-1:1
+  const dir=sign<0?270:90
+  route.push(at({x:end.x-sign*50,y:end.y+(park?12:5)},dir,.78))
+  route.push(at(end,dir,park?.65:1))
+  await motion(bus,route,direct?park?600:720:400)
+  return {bus,sign}
+ }
+ try{
+  if(!events.length){
+    await fromGrid(i,center(slots[next.bays.indexOf(i)]),true)
+    return
+  }
+  for(const [step,event] of events.entries()){
+   if(step)drawQueue({...s,q})
+   const card=document.querySelectorAll             ('.pass')[event.position]
+   const t=q[event.position],target={x:center(card).x,y:queue.bottom-13}
+   const group=names[t]
+   card.classList.add('boarding')
+   el('tip').textContent=group+' · '+label(t)+' – bitte einsteigen!'
+   const {bus,sign}=await fromGrid(event.vehicle,target,false)
+   layer.dataset.phase='boarding'
+   const from=center(card)
+   const diff=target.y-from.y
+   const riders=document.createElement('img')
+   riders.className='riders'
+   riders.src=art['pax'+t]
+   Object.assign(riders.style,{left:target.x+'px',top:target.y+'px'})
+   layer.append(riders)
+   await motion(card,[
+    {transform:'none',opacity:1,offset:0},
+    {transform:'translateY(-5px) scale(1.035)',opacity:1,offset:.26},
+    {transform:'translateY('+diff*.69+'px) scale(.53)',opacity:1,offset:.74},
+    {transform:'translateY('+diff+'px) scale(.13)',opacity:0,offset:1}
+   ],560)
+   q.splice(event.position,1)
+   bus.querySelector('span') .style.visibility='hidden'
+   el('tip').textContent=group+' → '+label(t)+' · Gute Fahrt!'
+   const receipt=document.createElement('div')
+   receipt.className='receipt'
+   receipt.innerHTML='<b>✓ Eingestiegen</b><small>'+label(t)+'</small>'
+   Object.assign(receipt.style,{left:from.x+'px',top:from.y+'px',width:queue.width*.45+'px'})
+   layer.append(receipt)
+   layer.dataset.phase='aboard'
+   await motion(riders,[{opacity:0,scale:'.25'},{opacity:1,scale:'1.1',offset:.65},{opacity:1,scale:'1'}],230)
+   const driveOff=[{translate:'0px 0px',opacity:1},{translate:'0px 0px',opacity:1,offset:.32},{translate:sign*95+'px 0px',opacity:1,offset:.76},{translate:sign*180+'px 0px',opacity:0}]
+   await Promise.all([motion(bus,driveOff,520,'ease-in'),motion(riders,driveOff,520,'ease-in')])
+   bus.remove();riders.remove();receipt.remove()
+   layer.dataset.phase='arrival'
+  }
+ }finally{el('queue').classList.remove('atStop');layer.remove()}
+}
+
 async function move(i       ){
  if(locked)return
  const v=r.cars[i],block=blocker(r,s,i)
  if(block!==undefined)return mark(block,'stop','Im Weg steht das Fahrzeug nach „'+label(r.cars[block].t)+'“.')
- const next=drive(r,s,i)
+ const events           =[]
+ const next=drive(r,s,i,events)
  if(!next)return mark(i,'stop','Beide Plätze sind belegt. Lass zuerst ein passendes Fahrzeug fahren.')
  if(!solve(r,next,cache))return mark(i,'stop','Danach steckst du fest. Probier ein anderes Fahrzeug oder nutze den Tipp.')
  locked=true
  const key=document.activeElement===el('v'+i)
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const size=el('lot').clientWidth
- await el('v'+i).animate([{transform:'none'},{transform:'translate('+dx[v.d]*size+'px,'+dy[v.d]*size+'px)'}],{duration:420,easing:'ease-in',fill:'forwards'}).finished
- }
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+ try{
+  if(!reduce)await showTrip(i,next,events)
+ }catch(error){console.error('Fahrt',error)}
  past.push(s)
  const count=s.q.length-next.q.length
  s=next;locked=false
- draw(count===0?'Der Wagen wartet. Er fährt von selbst los, wenn seine Gruppe dran ist.':count>1?count+' Gruppen sind unterwegs! Ein Warteplatz ist frei.':'')
+ draw(count===0?'Der Wagen wartet. Er fährt von selbst los, wenn seine Gruppe dran ist.':count>1?count+' Gruppen sind eingestiegen und abgefahren.':names[v.t]+' → '+label(v.t)+' · Eingestiegen!')
  if(!s.q.length)popup(data[c][0]+' geschafft!','Alle acht Gruppen sind unterwegs. '+data[c][6],[[c===2?'Nach Berlin':'Nach '+data[c+1][0],()=>begin((c+1)%3)],['Städte',cityMenu]])
  else if(key)el('v'+s.lot[0]).focus({preventScroll:true})
 }
