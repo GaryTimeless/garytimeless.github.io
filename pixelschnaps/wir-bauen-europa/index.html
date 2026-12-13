@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wir bauen Europa</title>
+<style>
+  html,body{margin:0;padding:0;background:#9ecfea;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#23303a;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;}
+  button{font-family:inherit;}
+  #app{position:relative;max-width:430px;margin:0 auto;min-height:100dvh;height:100dvh;
+    background:linear-gradient(#a9d6ef 0%,#cfe8d8 55%,#eef3d0 100%);overflow:hidden;}
+  .ansicht{display:flex;flex-direction:column;min-height:100dvh;height:100dvh;}
+  .hidden{display:none !important;}
+  .kopf{display:flex;align-items:center;gap:6px;padding:7px 8px;background:rgba(255,255,255,.38);}
+  .kopf h1{font-size:16.5px;flex:1;margin:0;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .levelname{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1;}
+  .levelname b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .levelname span{font-size:11.5px;opacity:.75;}
+  .knopf{appearance:none;border:0;border-radius:12px;background:#2e6d8f;color:#fff;font-weight:700;
+    padding:9px 12px;font-size:14px;min-height:44px;min-width:44px;cursor:pointer;}
+  .knopf:active{filter:brightness(.85);}
+  .knopf:focus-visible{outline:3px solid #ffd166;}
+  .knopf.klein{padding:7px 9px;font-size:13px;min-height:44px;white-space:nowrap;}
+  .knopf.rot{background:#b5482f;}
+  .knopf.gruen{background:#3f7d3a;}
+  #dorf-fortschritt{text-align:center;font-size:13.5px;font-weight:700;padding:4px 0 2px;}
+  #dorf-buehne{position:relative;flex:1;min-height:0;}
+  #dorf-buehne svg{position:absolute;inset:0;width:100%;height:100%;}
+  .grundstueck-btn{position:absolute;background:transparent;border:0;cursor:pointer;border-radius:14px;}
+  .grundstueck-btn:focus-visible{outline:3px solid #ffd166;background:rgba(255,255,255,.25);}
+  #dorf-hinweis{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:13px;font-weight:700;color:#2e5d3a;padding:6px 12px;background:rgba(255,255,255,.45);}
+  #regel-hinweis{display:flex;align-items:center;gap:8px;margin:6px 8px 0;padding:7px 10px;border-radius:12px;
+    background:#fff7e0;border:1.5px solid #e0b84a;font-size:12.5px;line-height:1.3;}
+  #regel-hinweis span{flex:1;}
+  #regel-hinweis button{appearance:none;border:0;background:#e0b84a;color:#5c4a10;border-radius:9px;
+    min-height:40px;min-width:44px;font-weight:800;font-size:12px;cursor:pointer;}
+  #bedarf{display:flex;gap:6px;flex-wrap:wrap;padding:6px 8px 2px;}
+  .bedarf-zeile{display:flex;align-items:center;gap:6px;background:#ffffffd9;border:1.5px solid #2e6d8f;
+    border-radius:12px;padding:4px 8px;font-size:12.5px;min-height:40px;}
+  .bedarf-zeile .punkte{letter-spacing:1px;font-size:13px;}
+  .bedarf-zeile.gesperrt{opacity:.55;border-style:dashed;border-color:#7a8890;}
+  #haus-wrap{position:relative;flex:1;min-height:0;margin:0 8px;}
+  #haus-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
+  .hausteil{animation:pop .35s ease-out;}
+  @keyframes pop{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+  #band-wrap{position:relative;width:calc(100% - 12px);margin:2px 6px 0;aspect-ratio:360/150;}
+  #band-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
+  #band-teile{position:absolute;inset:0;pointer-events:none;z-index:5;}
+  .teil{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;
+    transition:left .3s linear,top .3s linear;will-change:left,top;}
+  .teil svg{width:100%;height:100%;display:block;}
+  .bewegung-aus .teil{transition:none !important;}
+  .bewegung-aus .hausteil{animation:none !important;}
+  .flugteil{position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;z-index:60;pointer-events:none;}
+  .flugteil svg{width:100%;height:100%;display:block;}
+  #status-leiste{padding:4px 10px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;min-height:26px;}
+  #status-leiste .frei{color:#2e5d3a;}
+  #blockade{display:flex;align-items:center;gap:8px;margin:0 8px;padding:7px 10px;border-radius:12px;
+    background:#b5482f;color:#fff;font-size:12.5px;font-weight:700;line-height:1.3;}
+  #blockade span{flex:1;}
+  #blockade .knopf{background:#fff;color:#8e2f1c;padding:7px 10px;min-height:44px;}
+  #kisten{display:flex;gap:8px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));overflow-x:auto;}
+  .kiste{flex:1 0 29%;min-width:98px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    border:2.5px solid #6d4520;background:linear-gradient(#dcab63,#b97a38);border-radius:14px;
+    padding:7px 6px;min-height:96px;cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(60,30,0,.6);}
+  .kiste:active{filter:brightness(.88);}
+  .kiste:focus-visible{outline:3px solid #ffd166;}
+  .kiste.offen{opacity:.45;cursor:default;}
+  .kiste-inhalt{position:relative;height:46px;width:100%;}
+  .kiste-inhalt svg{position:absolute;bottom:2px;left:50%;width:24px;height:24px;}
+  .kiste-name{font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;min-height:26px;display:flex;align-items:center;}
+  #toast{position:absolute;left:50%;top:15%;transform:translateX(-50%);background:#23303a;color:#fff;
+    padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:700;z-index:70;opacity:0;
+    pointer-events:none;transition:opacity .25s;max-width:86%;text-align:center;}
+  #toast.sichtbar{opacity:.95;}
+  .backdrop{position:absolute;inset:0;background:rgba(20,35,45,.45);z-index:50;}
+  .backdrop.durchlaessig{pointer-events:none;}
+  .karte{position:absolute;left:6%;right:6%;top:34%;background:#fffdf5;border-radius:18px;padding:16px;
+    z-index:51;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;pointer-events:auto;}
+  .karte h2{margin:0 0 6px;font-size:19px;color:#2e6d8f;}
+  .karte p{margin:0 0 12px;font-size:13.5px;line-height:1.45;text-align:left;}
+  .karte .zeile{display:flex;gap:8px;justify-content:center;}
+  #hilfe-overlay .karte{top:12%;bottom:8%;overflow-y:auto;text-align:left;}
+  #fertig-haus{height:110px;}
+  @media (max-height:600px){
+    .kopf{padding:4px 6px;} .kopf h1{font-size:15px;}
+    #bedarf{padding:3px 6px 1px;} .bedarf-zeile{padding:2px 6px;min-height:34px;font-size:11.5px;}
+    #regel-hinweis{margin:3px 6px 0;padding:4px 8px;font-size:11.5px;}
+    #kisten{padding:5px 6px calc(6px + env(safe-area-inset-bottom));}
+    .kiste{min-height:84px;padding:4px 4px;}
+    #status-leiste{min-height:20px;padding:2px 8px;font-size:11.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .teil,.hausteil{transition:none !important;animation:none !important;}
+    .flugteil{display:none !important;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section id="ansicht-dorf" class="ansicht">
+    <header class="kopf">
+      <h1 id="titel">Wir bauen Europa</h1>
+      <button id="hilfe-dorf" class="knopf klein" aria-label="Hilfe anzeigen">?</button>
+    </header>
+    <div id="dorf-fortschritt">Häuser fertig: 0/5</div>
+    <div id="dorf-buehne">
+      <svg viewBox="0 0 360 520" preserveAspectRatio="xMidYMid meet" aria-label="Dorf mit fünf Bauplätzen">
+        <g id="dorf-szenerie"></g>
+        <g id="dorf-grundstuecke"></g>
+      </svg>
+      <button class="grundstueck-btn" id="haus-0" aria-label="Bauplatz 1"></button>
+      <button class="grundstueck-btn" id="haus-1" aria-label="Bauplatz 2"></button>
+      <button class="grundstueck-btn" id="haus-2" aria-label="Bauplatz 3"></button>
+      <button class="grundstueck-btn" id="haus-3" aria-label="Bauplatz 4"></button>
+      <button class="grundstueck-btn" id="haus-4" aria-label="Bauplatz 5"></button>
+    </div>
+    <div id="dorf-hinweis">Tippe auf den ersten Bauplatz, um dein erstes Haus zu bauen.</div>
+  </section>
+
+  <section id="ansicht-bau" class="ansicht hidden">
+    <header class="kopf">
+      <button id="dorf" class="knopf klein" aria-label="Zurück ins Dorf">‹ Dorf</button>
+      <div class="levelname"><b id="level-name">Haus</b><span id="level-land">Land</span></div>
+      <button id="neustart" class="knopf klein rot" aria-label="Level neu starten">Neustart</button>
+      <button id="hilfe" class="knopf klein" aria-label="Hilfe anzeigen">?</button>
+    </header>
+    <div id="regel-hinweis"><span id="regel-text"></span><button id="regel-zu">OK</button></div>
+    <div id="bedarf"></div>
+    <div id="haus-wrap">
+      <svg id="haus-svg" viewBox="0 0 240 190" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div id="band-wrap">
+      <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid meet">
+        <path id="band-pfad" d="M45 45 H315 A30 30 0 0 1 315 105 H45 A30 30 0 0 1 45 45 Z"
+          fill="#e9e2d2" stroke="#8a8274" stroke-width="7" stroke-linejoin="round"/>
+        <path id="band-rolle-links" d="M45 62 A18 18 0 0 0 45 88" fill="none" stroke="#a49a86" stroke-width="3"/>
+        <path id="band-rolle-rechts" d="M315 62 A18 18 0 0 1 315 88" fill="none" stroke="#a49a86" stroke-width="3"/>
+        <g id="band-slots"></g>
+        <g id="band-stationen"></g>
+      </svg>
+      <div id="band-teile"></div>
+    </div>
+    <div id="status-leiste"><span id="status" class="frei"></span></div>
+    <div id="blockade" class="hidden"><span id="blockade-text"></span><button id="ruecknahme" class="knopf">Rücknahme</button></div>
+    <div id="kisten"></div>
+  </section>
+
+  <div id="fertig-overlay" class="hidden">
+    <div class="backdrop durchlaessig"></div>
+    <div class="karte">
+      <h2>Haus fertig!</h2>
+      <div id="fertig-haus"></div>
+      <p id="fertig-text" style="text-align:center;font-weight:700;"></p>
+      <div class="zeile">
+        <button id="weiter" class="knopf gruen">Zum Dorf</button>
+        <button id="nochmal" class="knopf">Nochmal bauen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hilfe-overlay" class="hidden">
+    <div class="backdrop"></div>
+    <div class="karte">
+      <h2>So wird gebaut</h2>
+      <p id="hilfe-allgemein"></p>
+      <p id="hilfe-levelregel"></p>
+      <div class="zeile"><button id="hilfe-zu" class="knopf">Verstanden</button></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script id="kern">
+'use strict';
+(function(win){
+  var TYP_NAMEN = {balken:'Balken',ziegel:'Dachziegel',stein:'Steine',brett:'Bretter',platte:'Platten',bogen:'Bogensteine'};
+  var EINZEL = {balken:'Balken',ziegel:'Dachziegel',stein:'Stein',brett:'Brett',platte:'Platte',bogen:'Bogenstein'};
+  var SPEICHER_SCHLUESSEL = 'wir-bauen-europa:v1';
+
+  var LEVELS = [
+    {
+      id:'fachwerk', land:'Deutschland', name:'Fachwerkhaus', ort:'Hessen',
+      regel:'Erst kommt das Fachwerk. Die Dachstation nimmt Ziegel erst an, wenn das Tragwerk steht.',
+      kapazitaet:4, startBelt:['ziegel','ziegel'],
+      stufen:[
+        {id:'s1', name:'Fachwerk', typ:'balken', bedarf:2, slots:[2], nach:[]},
+        {id:'s2', name:'Dach', typ:'ziegel', bedarf:2, slots:[3], nach:['s1']}
+      ],
+      kisten:[
+        {id:'a', name:'Balken-Kiste', teile:['balken','balken']},
+        {id:'b', name:'Ziegel-Kiste', teile:['ziegel','ziegel']}
+      ]
+    },
+    {
+      id:'gracht', land:'Niederlande', name:'Grachtenhaus', ort:'Amsterdam',
+      regel:'Auf dem schmalen Grundstück öffnet die nächste Etage erst nach der Geschossdecke.',
+      kapazitaet:4, startBelt:['stein'],
+      stufen:[
+        {id:'s1', name:'Sockel', typ:'stein', bedarf:2, slots:[1], nach:[]},
+        {id:'s2', name:'Geschossdecke', typ:'balken', bedarf:1, slots:[2], nach:['s1']},
+        {id:'s3', name:'Obergeschoss', typ:'stein', bedarf:2, slots:[3,1], nach:['s2']},
+        {id:'s4', name:'Dach', typ:'ziegel', bedarf:2, slots:[0], nach:['s3']}
+      ],
+      kisten:[
+        {id:'a', name:'Stein-Kiste', teile:['stein','stein']},
+        {id:'b', name:'Balken-Kiste', teile:['balken']},
+        {id:'c', name:'Stein-Kiste II', teile:['stein','stein']},
+        {id:'d', name:'Ziegel-Kiste', teile:['ziegel','ziegel','ziegel']}
+      ]
+    },
+    {
+      id:'schweden', land:'Schweden', name:'Holzhaus', ort:'Dalarna',
+      regel:'Beide Fassaden teilen sich den knappen Brettervorrat. Das Dach wartet auf beide Giebel.',
+      kapazitaet:3, startBelt:[],
+      stufen:[
+        {id:'s1', name:'Giebel links', typ:'brett', bedarf:2, slots:[1,0], nach:[]},
+        {id:'s2', name:'Giebel rechts', typ:'brett', bedarf:2, slots:[2], nach:[]},
+        {id:'s3', name:'Dach', typ:'ziegel', bedarf:2, slots:[0], nach:['s1','s2']}
+      ],
+      kisten:[
+        {id:'x', name:'Bretter-Kiste', teile:['brett','brett']},
+        {id:'y', name:'Bretter-Kiste II', teile:['brett','brett']},
+        {id:'z', name:'Ziegel-Kiste', teile:['ziegel','ziegel','ziegel']}
+      ]
+    },
+    {
+      id:'insel', land:'Griechenland', name:'Inselhaus', ort:'Kykladen',
+      regel:'Die versetzten Baukörper lassen die Wahl: erst die Ost- oder erst die West-Terrasse?',
+      kapazitaet:3, startBelt:[],
+      stufen:[
+        {id:'s1', name:'Würfel', typ:'stein', bedarf:2, slots:[1], nach:[]},
+        {id:'s2', name:'Terrasse Ost', typ:'platte', bedarf:2, slots:[2,0], nach:['s1']},
+        {id:'s3', name:'Terrasse West', typ:'stein', bedarf:2, slots:[0], nach:['s1']},
+        {id:'s4', name:'Sonnendach', typ:'ziegel', bedarf:2, slots:[1], nach:['s2','s3']}
+      ],
+      kisten:[
+        {id:'a', name:'Stein-Kiste', teile:['stein','stein']},
+        {id:'c', name:'Terrassen-Lieferung', teile:['platte','ziegel','ziegel']},
+        {id:'b', name:'Platten-Kiste', teile:['platte','platte']},
+        {id:'f', name:'Stein-Kiste II', teile:['stein','stein','stein']},
+        {id:'e', name:'Ziegel-Kiste', teile:['ziegel','ziegel']}
+      ]
+    },
+    {
+      id:'villa', land:'Italien', name:'Villa', ort:'Toskana',
+      regel:'Die Bogen-Lieferung wird erst angenommen, wenn beide Pfeiler stehen.',
+      kapazitaet:3, startBelt:[],
+      stufen:[
+        {id:'s1', name:'Pfeiler links', typ:'stein', bedarf:2, slots:[1], nach:[]},
+        {id:'s2', name:'Pfeiler rechts', typ:'stein', bedarf:2, slots:[2], nach:[]},
+        {id:'s3', name:'Torbogen', typ:'bogen', bedarf:2, slots:[0], nach:['s1','s2']},
+        {id:'s4', name:'Dach', typ:'ziegel', bedarf:2, slots:[1], nach:['s3']}
+      ],
+      kisten:[
+        {id:'x', name:'Bogen-Lieferung', teile:['bogen','ziegel','ziegel']},
+        {id:'a', name:'Stein-Kiste', teile:['stein','stein']},
+        {id:'b', name:'Stein-Kiste II', teile:['stein','stein']},
+        {id:'c', name:'Bogensteine', teile:['bogen','bogen']},
+        {id:'d', name:'Ziegel-Kiste', teile:['ziegel','ziegel']}
+      ]
+    }
+  ];
+
+  function createState(levelId){
+    var lvl = null;
+    for(var i=0;i<LEVELS.length;i++){ if(LEVELS[i].id===levelId){ lvl=LEVELS[i]; break; } }
+    if(!lvl) throw new Error('Unbekanntes Level: '+levelId);
+    var zaehler = 1;
+    var belt = new Array(lvl.kapazitaet).fill(null);
+    for(var j=0;j<lvl.startBelt.length && j<belt.length;j++){
+      belt[j] = {uid:'t'+(zaehler++), typ:lvl.startBelt[j], kiste:null};
+    }
+    var stufen = lvl.stufen.map(function(s){
+      return {id:s.id, name:s.name, typ:s.typ, bedarf:s.bedarf, have:0, slots:(s.slots||[s.slot]).slice(),
+        nach:s.nach.slice(), offen:false, fertig:false};
+    });
+    stufen.forEach(function(s){ if(s.nach.length===0) s.offen=true; });
+    var kisten = lvl.kisten.map(function(k){
+      return {id:k.id, name:k.name, teile:k.teile.slice(), offen:false};
+    });
+    return {levelId:levelId, kapazitaet:lvl.kapazitaet, belt:belt, stufen:stufen, kisten:kisten,
+      historie:[], fertig:false, blockade:null, uidZaehler:zaehler};
+  }
+
+  function snapshot(s){ return JSON.parse(JSON.stringify(s)); }
+  function kiste(s,id){ for(var i=0;i<s.kisten.length;i++){ if(s.kisten[i].id===id) return s.kisten[i]; } return null; }
+  function stufe(s,id){ for(var i=0;i<s.stufen.length;i++){ if(s.stufen[i].id===id) return s.stufen[i]; } return null; }
+  function frei(s){ var n=0; for(var i=0;i<s.belt.length;i++){ if(!s.belt[i]) n++; } return n; }
+  function offeneBedarfe(s){
+    return s.stufen.filter(function(st){ return st.offen && !st.fertig; });
+  }
+  function isWon(s){ return s.fertig; }
+
+  function canOpenBox(s, id){
+    if(s.fertig) return {ok:false, grund:'fertig'};
+    var k = kiste(s,id);
+    if(!k) return {ok:false, grund:'fehlt'};
+    if(k.offen) return {ok:false, grund:'offen'};
+    if(k.teile.length===0) return {ok:false, grund:'leer'};
+    if(k.teile.length > frei(s)) return {ok:false, grund:'platz'};
+    return {ok:true};
+  }
+
+  function openBox(s, id){
+    var pr = canOpenBox(s,id);
+    if(!pr.ok) return {ok:false, grund:pr.grund};
+    s.historie.push(snapshot(s));
+    var k = kiste(s,id);
+    var teile = k.teile.slice();
+    k.teile = [];
+    k.offen = true;
+    var gelegt = [];
+    for(var t=0;t<teile.length;t++){
+      var ziel = -1;
+      for(var i=1;i<s.kapazitaet;i++){ if(!s.belt[i]){ ziel=i; break; } }
+      if(ziel<0){ for(var j=0;j<s.kapazitaet;j++){ if(!s.belt[j]){ ziel=j; break; } } }
+      var uid = 't'+(s.uidZaehler++);
+      s.belt[ziel] = {uid:uid, typ:teile[t], kiste:id};
+      gelegt.push({uid:uid, typ:teile[t], slot:ziel});
+    }
+    s.blockade = checkBlocked(s);
+    return {ok:true, events:[{art:'kiste', kiste:id, teile:gelegt}]};
+  }
+
+  function advance(s){
+    if(s.fertig) return {events:[]};
+    var neu = new Array(s.kapazitaet).fill(null);
+    for(var i=0;i<s.kapazitaet;i++){ neu[(i+1)%s.kapazitaet] = s.belt[i]; }
+    s.belt = neu;
+    var events = [];
+    var slotZuStufen = {};
+    s.stufen.forEach(function(st){
+      st.slots.forEach(function(slot){
+        (slotZuStufen[slot] = slotZuStufen[slot] || []).push(st);
+      });
+    });
+    var slots = Object.keys(slotZuStufen).map(Number).sort(function(a,b){ return a-b; });
+    for(var si=0;si<slots.length;si++){
+      var slot = slots[si];
+      var p = s.belt[slot];
+      if(!p) continue;
+      var liste = slotZuStufen[slot];
+      for(var li=0;li<liste.length;li++){
+        var st = liste[li];
+        if(!st.offen || st.fertig) continue;
+        if(p.typ === st.typ){
+          s.belt[slot] = null;
+          st.have++;
+          events.push({art:'bau', stufe:st.id, uid:p.uid, typ:p.typ, slot:slot, index:st.have-1});
+          if(st.have >= st.bedarf){
+            st.fertig = true;
+            events.push({art:'stufe-fertig', stufe:st.id});
+            s.stufen.forEach(function(nach){
+              if(!nach.offen && nach.nach.length>0 &&
+                 nach.nach.every(function(v){ return stufe(s,v).fertig; })){
+                nach.offen = true;
+                events.push({art:'stufe-offen', stufe:nach.id});
+              }
+            });
+          }
+          break;
+        }
+      }
+    }
+    if(s.stufen.every(function(st){ return st.fertig; })){
+      s.fertig = true;
+      events.push({art:'fertig'});
+    }
+    s.blockade = checkBlocked(s);
+    return {events:events};
+  }
+
+  function checkBlocked(s){
+    if(s.fertig) return null;
+    var bedarfe = offeneBedarfe(s);
+    if(bedarfe.length===0) return null;
+    var freie = frei(s);
+    var fortschritt = false;
+    for(var b=0;b<bedarfe.length && !fortschritt;b++){
+      var typ = bedarfe[b].typ;
+      if(s.belt.some(function(p){ return p && p.typ===typ; })) fortschritt = true;
+      if(!fortschritt){
+        for(var k=0;k<s.kisten.length;k++){
+          var kk = s.kisten[k];
+          if(!kk.offen && kk.teile.length<=freie && kk.teile.indexOf(typ)>=0){ fortschritt = true; break; }
+        }
+      }
+    }
+    if(fortschritt) return null;
+    var typen = bedarfe.map(function(b){ return TYP_NAMEN[b.typ]; })
+      .filter(function(v,i,a){ return a.indexOf(v)===i; }).join(' und ');
+    var text;
+    if(freie===0){
+      text = 'Blockade: Das Band ist voll, ' + typen + ' kann nicht mehr aufladen.';
+    } else if(s.kisten.every(function(kk){ return kk.offen; }) &&
+              s.belt.every(function(p){ return !p; })){
+      text = 'Blockade: Keine passenden Teile mehr übrig.';
+    } else {
+      text = 'Blockade: ' + typen + ' kommt nicht mehr aufs Band. Warten hilft nicht – nimm die letzte Lieferung zurück.';
+    }
+    return {grund: freie===0?'voll':'keinplatz', text:text};
+  }
+
+  function undo(s){
+    if(s.historie.length===0) return {ok:false, grund:'leer'};
+    var vorher = s.historie.pop();
+    for(var key in s){ if(Object.prototype.hasOwnProperty.call(s,key)) delete s[key]; }
+    for(var k2 in vorher){ if(Object.prototype.hasOwnProperty.call(vorher,k2)) s[k2] = vorher[k2]; }
+    return {ok:true, events:[{art:'ruecknahme'}]};
+  }
+
+  function saveVillage(storage, fertige){
+    try{
+      var liste = fertige.slice().sort();
+      storage.setItem(SPEICHER_SCHLUESSEL, JSON.stringify({fertige:liste}));
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function loadVillage(storage){
+    try{
+      var raw = storage.getItem(SPEICHER_SCHLUESSEL);
+      if(!raw) return [];
+      var d = JSON.parse(raw);
+      if(!Array.isArray(d.fertige)) return [];
+      var einmalig = [];
+      d.fertige.forEach(function(id){
+        if(einmalig.indexOf(id)<0 && LEVELS.some(function(l){ return l.id===id; })) einmalig.push(id);
+      });
+      return einmalig;
+    }catch(e){ return []; }
+  }
+
+  var KERN = {
+    LEVELS:LEVELS, TYP_NAMEN:TYP_NAMEN, EINZEL:EINZEL,
+    createState:createState, snapshot:snapshot, frei:frei, offeneBedarfe:offeneBedarfe,
+    canOpenBox:canOpenBox, openBox:openBox, advance:advance, checkBlocked:checkBlocked,
+    undo:undo, isWon:isWon, saveVillage:saveVillage, loadVillage:loadVillage
+  };
+  win.KERN = KERN;
+})(typeof window!=='undefined' ? window : {});
+</script>
+
+<script id="oberflaeche">
+'use strict';
+(function(){
+  var KERN = window.KERN;
+  if(!KERN) return;
+
+  var zustand = null;
+  var aktuellesLevel = null;
+  var ticker = null;
+  var pausiert = false;
+  var teileEls = new Map();
+  var regelOffen = false;
+  var bandPunkte = [];
+
+  var RED = false;
+  try{ RED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(RED) document.body.classList.add('bewegung-aus');
+
+  var speicher = (function(){
+    try{
+      var t = '__wbeprobe__';
+      window.localStorage.setItem(t,'1');
+      window.localStorage.removeItem(t);
+      return window.localStorage;
+    }catch(e){
+      var m = {};
+      return {
+        getItem:function(k){ return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null; },
+        setItem:function(k,v){ m[k]=String(v); },
+        removeItem:function(k){ delete m[k]; }
+      };
+    }
+  })();
+
+  var fertige = new Set(KERN.loadVillage(speicher));
+
+  var TEIL_SVG = {
+    balken:'<g><rect x="-15" y="-4.5" width="30" height="9" rx="2" fill="#8a5a2b" stroke="#5d3a1a" stroke-width="1.5"/><line x1="-11" y1="0" x2="11" y2="0" stroke="#5d3a1a" stroke-width="1" opacity="0.6"/></g>',
+    ziegel:'<g><path d="M-11,-3 L11,-3 L14,7 L-14,7 Z" fill="#c0452b" stroke="#8e2f1c" stroke-width="1.5"/><line x1="-7" y1="2" x2="7" y2="2" stroke="#8e2f1c" stroke-width="1" opacity="0.5"/></g>',
+    stein:'<g><rect x="-10" y="-8" width="20" height="16" rx="3" fill="#c9c3b4" stroke="#7d7a70" stroke-width="1.5"/><line x1="-6" y1="0" x2="6" y2="0" stroke="#7d7a70" stroke-width="1" opacity="0.5"/></g>',
+    brett:'<g><rect x="-16" y="-5" width="32" height="10" rx="1.5" fill="#d9a05b" stroke="#a06c2f" stroke-width="1.5"/><line x1="-12" y1="-1.5" x2="12" y2="-1.5" stroke="#a06c2f" stroke-width="1" opacity="0.6"/><line x1="-12" y1="1.5" x2="12" y2="1.5" stroke="#a06c2f" stroke-width="1" opacity="0.6"/></g>',
+    platte:'<g><rect x="-11" y="-11" width="22" height="22" rx="2" fill="#efe9da" stroke="#a89f8e" stroke-width="1.5"/><rect x="-7" y="-7" width="14" height="14" rx="1" fill="none" stroke="#a89f8e" stroke-width="1" opacity="0.5"/></g>',
+    bogen:'<g><path d="M-9,-9 L9,-9 L13,9 L-13,9 Z" fill="#c9a24b" stroke="#8f6f28" stroke-width="1.5"/></g>'
+  };
+
+  var HAEUSER = {
+    fachwerk:{
+      grund:'<g><rect x="8" y="160" width="224" height="16" fill="#7d9a5b"/><rect x="8" y="160" width="224" height="3" fill="#5f7c44"/><rect x="52" y="148" width="136" height="12" fill="#c9c3b4" stroke="#7d7a70" stroke-width="1.5"/><rect x="52" y="58" width="136" height="90" fill="#f5ead2" fill-opacity="0.9" stroke="#6b4a2a" stroke-width="2" stroke-dasharray="7 5"/><path d="M40 60 L120 10 L200 60 Z" fill="none" stroke="#b54a32" stroke-width="2.5" stroke-dasharray="7 5"/><rect x="106" y="108" width="28" height="40" fill="#7fb0d4" stroke="#5a7f9c" stroke-width="1.5" opacity="0.85"/><text x="120" y="182" text-anchor="middle" font-size="10" fill="#4a5d3a">Fachwerk</text></g>',
+      deko:{
+        s1:'<g stroke="#6b4a2a" stroke-width="3" opacity="0.9" fill="none"><line x1="52" y1="104" x2="188" y2="104"/><line x1="97" y1="58" x2="97" y2="148"/><line x1="143" y1="58" x2="143" y2="148"/><line x1="52" y1="104" x2="97" y2="148"/><line x1="97" y1="104" x2="52" y2="148"/><line x1="143" y1="104" x2="188" y2="148"/><line x1="188" y1="104" x2="143" y2="148"/></g>',
+        s2:'<g><path d="M40 60 L120 10 L200 60 Z" fill="#c0452b" stroke="#8e2f1c" stroke-width="2"/><rect x="112" y="44" width="14" height="12" fill="#7fb0d4" stroke="#5a7f9c" stroke-width="1"/></g>'
+      },
+      teile:{
+        s1:[{x:120,y:104,rot:0,form:'balken',sx:2.1},{x:97,y:104,rot:90,form:'balken',sx:1.5}],
+        s2:[{x:84,y:44,rot:-32,form:'ziegel',sx:2.1},{x:156,y:44,rot:32,form:'ziegel',sx:2.1}]
+      }
+    },
+    gracht:{
+      grund:'<g><rect x="8" y="160" width="224" height="16" fill="#7d9a5b"/><rect x="8" y="160" width="224" height="3" fill="#5f7c44"/><path d="M80 150 L80 36 L120 14 L160 36 L160 150 Z" fill="#f7ead8" fill-opacity="0.92" stroke="#8c3b2e" stroke-width="2" stroke-dasharray="6 4"/><path d="M88 36 L88 28 L104 28 L104 36" fill="none" stroke="#8c3b2e" stroke-width="1.5" opacity="0.6"/><rect x="112" y="112" width="16" height="38" fill="#7a4a2b" stroke="#5d3a1a" stroke-width="1.5" opacity="0.85"/><text x="120" y="182" text-anchor="middle" font-size="10" fill="#4a5d3a">Grachtenhaus</text></g>',
+      deko:{
+        s1:'<g><rect x="80" y="136" width="80" height="14" fill="#b97a4a" stroke="#8c5a2b"/><line x1="80" y1="143" x2="160" y2="143" stroke="#8c5a2b" opacity="0.6"/></g>',
+        s2:'<g><rect x="78" y="112" width="84" height="8" fill="#8a5a2b" stroke="#5d3a1a" stroke-width="1.5"/></g>',
+        s3:'<g><rect x="80" y="82" width="80" height="14" fill="#b97a4a" stroke="#8c5a2b"/><line x1="80" y1="89" x2="160" y2="89" stroke="#8c5a2b" opacity="0.6"/><rect x="112" y="86" width="10" height="12" fill="#7fb0d4" stroke="#5a7f9c"/></g>',
+        s4:'<g><path d="M74 40 L120 16 L166 40 Z" fill="#c0452b" stroke="#8e2f1c" stroke-width="2"/><path d="M90 40 L90 34 L104 34 L104 40" fill="none" stroke="#8e2f1c" stroke-width="1.5"/></g>'
+      },
+      teile:{
+        s1:[{x:100,y:146,rot:0,form:'stein',sx:1.4},{x:140,y:146,rot:0,form:'stein',sx:1.4}],
+        s2:[{x:120,y:116,rot:0,form:'balken',sx:1.6}],
+        s3:[{x:100,y:92,rot:0,form:'stein',sx:1.4},{x:140,y:92,rot:0,form:'stein',sx:1.4}],
+        s4:[{x:102,y:50,rot:-28,form:'ziegel',sx:2},{x:138,y:50,rot:28,form:'ziegel',sx:2}]
+      }
+    },
+    schweden:{
+      grund:'<g><rect x="8" y="160" width="224" height="16" fill="#7d9a5b"/><rect x="8" y="160" width="224" height="3" fill="#5f7c44"/><rect x="64" y="74" width="112" height="74" fill="#f3e4c8" fill-opacity="0.9" stroke="#b03a2e" stroke-width="2" stroke-dasharray="6 4"/><path d="M56 74 L120 26 L184 74 Z" fill="none" stroke="#7a241b" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="108" y="110" width="24" height="38" fill="#7fb0d4" stroke="#5a7f9c" stroke-width="1.5" opacity="0.85"/><text x="120" y="182" text-anchor="middle" font-size="10" fill="#4a5d3a">Holzhaus</text></g>',
+      deko:{
+        s1:'<g><rect x="64" y="74" width="56" height="74" fill="#b03a2e" stroke="#7a241b" stroke-width="2"/><line x1="120" y1="74" x2="120" y2="148" stroke="#f3e4c8" stroke-width="3"/><rect x="76" y="88" width="12" height="14" fill="#f3e4c8" stroke="#7a241b"/></g>',
+        s2:'<g><rect x="120" y="74" width="56" height="74" fill="#b03a2e" stroke="#7a241b" stroke-width="2"/><rect x="132" y="88" width="12" height="14" fill="#f3e4c8" stroke="#7a241b"/></g>',
+        s3:'<g><path d="M56 74 L120 26 L184 74 Z" fill="#7a241b" stroke="#5d241c" stroke-width="2"/><path d="M74 74 L120 34 L166 74 Z" fill="#b03a2e" stroke="#7a241b"/></g>'
+      },
+      teile:{
+        s1:[{x:86,y:132,rot:90,form:'brett',sx:1.5},{x:86,y:100,rot:90,form:'brett',sx:1.5}],
+        s2:[{x:154,y:132,rot:90,form:'brett',sx:1.5},{x:154,y:100,rot:90,form:'brett',sx:1.5}],
+        s3:[{x:92,y:50,rot:-28,form:'ziegel',sx:2.1},{x:148,y:50,rot:28,form:'ziegel',sx:2.1}]
+      }
+    },
+    insel:{
+      grund:'<g><rect x="8" y="160" width="224" height="16" fill="#d8c58f"/><rect x="8" y="160" width="224" height="3" fill="#b3a06b"/><rect x="84" y="92" width="72" height="56" fill="#fbfaf4" fill-opacity="0.92" stroke="#8f8d84" stroke-width="2" stroke-dasharray="6 4"/><rect x="24" y="112" width="56" height="22" fill="none" stroke="#8f8d84" stroke-width="2" stroke-dasharray="6 4"/><rect x="160" y="112" width="56" height="22" fill="none" stroke="#8f8d84" stroke-width="2" stroke-dasharray="6 4"/><path d="M80 92 L120 74 L160 92 Z" fill="none" stroke="#8f8d84" stroke-width="2" stroke-dasharray="6 4"/><rect x="112" y="116" width="16" height="32" fill="#5a9bb8" stroke="#3f7a93" stroke-width="1.5" opacity="0.85"/><text x="120" y="182" text-anchor="middle" font-size="10" fill="#5c5236">Inselhaus</text></g>',
+      deko:{
+        s1:'<g><rect x="84" y="92" width="72" height="56" fill="#fbfaf4" stroke="#8f8d84" stroke-width="2"/><rect x="112" y="116" width="16" height="32" fill="#5a9bb8" stroke="#3f7a93"/></g>',
+        s2:'<g><rect x="160" y="112" width="56" height="22" fill="#efe9da" stroke="#a89f8e" stroke-width="2"/><rect x="160" y="104" width="56" height="8" fill="#fbfaf4" stroke="#a89f8e"/></g>',
+        s3:'<g><rect x="24" y="112" width="56" height="22" fill="#c9c3b4" stroke="#7d7a70" stroke-width="2"/><rect x="24" y="104" width="56" height="8" fill="#fbfaf4" stroke="#a89f8e"/></g>',
+        s4:'<g><path d="M80 92 L120 74 L160 92 Z" fill="#efe9da" stroke="#a89f8e" stroke-width="2"/><line x1="88" y1="92" x2="152" y2="92" stroke="#a89f8e" stroke-width="2"/></g>'
+      },
+      teile:{
+        s1:[{x:104,y:144,rot:0,form:'stein',sx:1.4},{x:136,y:144,rot:0,form:'stein',sx:1.4}],
+        s2:[{x:176,y:126,rot:0,form:'platte',sx:1.4},{x:200,y:126,rot:0,form:'platte',sx:1.4}],
+        s3:[{x:64,y:126,rot:0,form:'stein',sx:1.4},{x:40,y:126,rot:0,form:'stein',sx:1.4}],
+        s4:[{x:102,y:62,rot:-30,form:'ziegel',sx:2.1},{x:138,y:62,rot:30,form:'ziegel',sx:2.1}]
+      }
+    },
+    villa:{
+      grund:'<g><rect x="8" y="160" width="224" height="16" fill="#9db86a"/><rect x="8" y="160" width="224" height="3" fill="#7d9a5b"/><rect x="76" y="96" width="28" height="52" fill="none" stroke="#9c7a3c" stroke-width="2" stroke-dasharray="6 4"/><rect x="136" y="96" width="28" height="52" fill="none" stroke="#9c7a3c" stroke-width="2" stroke-dasharray="6 4"/><path d="M104 96 Q120 76 136 96" fill="none" stroke="#9c7a3c" stroke-width="2" stroke-dasharray="6 4"/><path d="M70 58 L120 34 L170 58 Z" fill="none" stroke="#b5482f" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="112" y="118" width="16" height="30" fill="#7a4a2b" stroke="#5d3a1a" stroke-width="1.5" opacity="0.85"/><text x="120" y="182" text-anchor="middle" font-size="10" fill="#4a5d3a">Villa</text></g>',
+      deko:{
+        s1:'<g><rect x="76" y="96" width="28" height="52" fill="#d9b26a" stroke="#9c7a3c" stroke-width="2"/><line x1="80" y1="110" x2="100" y2="110" stroke="#9c7a3c" opacity="0.6"/><line x1="80" y1="132" x2="100" y2="132" stroke="#9c7a3c" opacity="0.6"/></g>',
+        s2:'<g><rect x="136" y="96" width="28" height="52" fill="#d9b26a" stroke="#9c7a3c" stroke-width="2"/><line x1="140" y1="110" x2="160" y2="110" stroke="#9c7a3c" opacity="0.6"/><line x1="140" y1="132" x2="160" y2="132" stroke="#9c7a3c" opacity="0.6"/></g>',
+        s3:'<g><path d="M104 96 Q120 76 136 96" fill="none" stroke="#8f6f28" stroke-width="10"/><path d="M104 96 Q120 76 136 96" fill="none" stroke="#c9a24b" stroke-width="6"/></g>',
+        s4:'<g><path d="M70 58 L120 34 L170 58 Z" fill="#c0452b" stroke="#8e2f1c" stroke-width="2"/><path d="M90 58 L120 40 L150 58 Z" fill="#d95a3f" stroke="#8e2f1c"/></g>'
+      },
+      teile:{
+        s1:[{x:90,y:142,rot:0,form:'stein',sx:1.4},{x:90,y:112,rot:0,form:'stein',sx:1.4}],
+        s2:[{x:150,y:142,rot:0,form:'stein',sx:1.4},{x:150,y:112,rot:0,form:'stein',sx:1.4}],
+        s3:[{x:108,y:104,rot:-62,form:'bogen',sx:1.5},{x:132,y:104,rot:62,form:'bogen',sx:1.5}],
+        s4:[{x:92,y:56,rot:-28,form:'ziegel',sx:2.1},{x:148,y:56,rot:28,form:'ziegel',sx:2.1}]
+      }
+    }
+  };
+
+  var MINIS = {
+    fachwerk:'<g><rect x="-16" y="8" width="32" height="24" fill="#f5ead2" stroke="#6b4a2a" stroke-width="2"/><path d="M-20 8 L0 -16 L20 8 Z" fill="#c0452b" stroke="#6b4a2a" stroke-width="2"/><line x1="0" y1="8" x2="0" y2="32" stroke="#6b4a2a" stroke-width="2"/><line x1="-16" y1="20" x2="16" y2="20" stroke="#6b4a2a" stroke-width="2"/><line x1="-16" y1="20" x2="0" y2="32" stroke="#6b4a2a" stroke-width="1.6"/><line x1="16" y1="20" x2="0" y2="32" stroke="#6b4a2a" stroke-width="1.6"/></g>',
+    gracht:'<g><rect x="-10" y="-8" width="20" height="40" fill="#8c3b2e" stroke="#5d241c" stroke-width="2"/><path d="M-13 -8 L-10 -20 L-4 -8 Z" fill="#8c3b2e" stroke="#5d241c" stroke-width="2"/><path d="M-4 -8 L-1 -20 L3 -8 Z" fill="#8c3b2e" stroke="#5d241c" stroke-width="2"/><rect x="-6" y="4" width="4" height="6" fill="#f7ead8"/><rect x="2" y="4" width="4" height="6" fill="#f7ead8"/></g>',
+    schweden:'<g><rect x="-18" y="2" width="36" height="28" fill="#b03a2e" stroke="#7a241b" stroke-width="2"/><path d="M-22 2 L0 -20 L22 2 Z" fill="#7a241b" stroke="#5d241c" stroke-width="2"/><rect x="-4" y="8" width="8" height="9" fill="#f3e4c8" stroke="#7a241b"/><rect x="-10" y="24" width="20" height="6" fill="#f3e4c8" stroke="#7a241b" stroke-width="1.5"/></g>',
+    insel:'<g><rect x="-16" y="6" width="32" height="22" fill="#fbfaf4" stroke="#8f8d84" stroke-width="2"/><path d="M-16 6 L-16 2 L16 2 L16 6 Z" fill="#efe9da" stroke="#8f8d84" stroke-width="2"/><rect x="-4" y="12" width="8" height="16" fill="#5a9bb8" stroke="#3f7a93"/><rect x="-22" y="14" width="8" height="5" fill="#c9c3b4" stroke="#7d7a70"/><rect x="14" y="14" width="8" height="5" fill="#c9c3b4" stroke="#7d7a70"/></g>',
+    villa:'<g><rect x="-18" y="2" width="36" height="26" fill="#d9b26a" stroke="#9c7a3c" stroke-width="2"/><path d="M-14 2 Q0 -8 14 2 L14 2 L-14 2 Z" fill="#8f6f28" stroke="#7a5f22" stroke-width="1.5"/><path d="M-22 2 L0 -16 L22 2 Z" fill="#c0452b" stroke="#8e2f1c" stroke-width="2"/><rect x="-8" y="10" width="7" height="18" fill="#7a4a2b" stroke="#5d3a1a"/><rect x="1" y="10" width="7" height="18" fill="#7a4a2b" stroke="#5d3a1a"/></g>'
+  };
+
+  var PLOTS = [
+    {x:64,  y:436},
+    {x:96,  y:252},
+    {x:180, y:230},
+    {x:264, y:252},
+    {x:298, y:436}
+  ];
+
+  function zeigeAnsicht(name){
+    document.getElementById('ansicht-dorf').classList.toggle('hidden', name!=='dorf');
+    document.getElementById('ansicht-bau').classList.toggle('hidden', name!=='bau');
+  }
+
+  function toast(text){
+    var el = document.getElementById('toast');
+    el.textContent = text;
+    el.classList.add('sichtbar');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('sichtbar'); }, 1900);
+  }
+
+  /* ---------- Dorf ---------- */
+
+  function dorfSzenerie(){
+    return '<ellipse cx="180" cy="330" rx="420" ry="120" fill="#a8cf7d" opacity="0.7"/>'+
+      '<ellipse cx="180" cy="360" rx="420" ry="120" fill="#9fd07a" opacity="0.8"/>'+
+      '<path d="M-10 500 Q120 470 210 430 Q300 392 370 440 L370 520 L-10 520 Z" fill="#7dbb62"/>'+
+      '<path d="M-10 468 Q110 448 190 396 Q240 362 310 368" fill="none" stroke="#e8dcc0" stroke-width="13" stroke-linecap="round" opacity="0.9"/>'+
+      '<path d="M190 396 Q190 330 190 300" fill="none" stroke="#e8dcc0" stroke-width="10" stroke-linecap="round" opacity="0.8"/>'+
+      '<circle cx="300" cy="62" r="25" fill="#ffe9a8" stroke="#f2c94c" stroke-width="3"/>'+
+      '<ellipse cx="70" cy="66" rx="32" ry="12" fill="#ffffff" opacity="0.9"/>'+
+      '<ellipse cx="90" cy="55" rx="22" ry="9" fill="#ffffff" opacity="0.9"/>'+
+      '<ellipse cx="215" cy="80" rx="26" ry="10" fill="#ffffff" opacity="0.85"/>'+
+      '<path d="M28 356 L24 356 L32 334 L40 356 L36 356 L36 396 L28 396 Z" fill="#7a4a2b"/>'+
+      '<ellipse cx="32" cy="332" rx="17" ry="16" fill="#5f9e4a" opacity="0.95"/>'+
+      '<path d="M330 352 L326 352 L334 330 L342 352 L338 352 L338 392 L330 392 Z" fill="#7a4a2b"/>'+
+      '<ellipse cx="334" cy="328" rx="15" ry="14" fill="#4d8a3c" opacity="0.95"/>'+
+      '<ellipse cx="238" cy="478" rx="13" ry="17" fill="#4d8a3c" opacity="0.85"/>'+
+      '<ellipse cx="92" cy="486" rx="11" ry="14" fill="#5f9e4a" opacity="0.85"/>';
+  }
+
+  function dorfGrundstueck(i){
+    var lvl = KERN.LEVELS[i];
+    var gebaut = fertige.has(lvl.id);
+    var entsperrt = i===0 || fertige.has(KERN.LEVELS[i-1].id);
+    var p = PLOTS[i];
+    var innen;
+    if(gebaut){
+      innen = '<g transform="translate('+p.x+','+(p.y-52)+')">' + MINIS[lvl.id] +
+        '<circle cx="0" cy="52" r="11" fill="#3f7d3a" stroke="#fff" stroke-width="2"/>'+
+        '<path d="M-5 52 L-1 57 L6 47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>';
+    }else if(entsperrt){
+      innen = '<g transform="translate('+p.x+','+(p.y-40)+')">'+
+        '<rect x="-26" y="-34" width="52" height="66" fill="rgba(255,255,255,0.45)" stroke="#2e6d8f" stroke-width="2.5" stroke-dasharray="7 5" rx="4"/>'+
+        '<rect x="-18" y="26" width="36" height="22" rx="3" fill="#8a5a2b" stroke="#5d3a1a" stroke-width="2"/>'+
+        '<rect x="-14" y="20" width="28" height="9" rx="2" fill="#8a5a2b" stroke="#5d3a1a"/>'+
+        '<path d="M-20 26 L-20 8 L20 8 L20 26" fill="none" stroke="#5d3a1a" stroke-width="2.5"/>'+
+        '<text x="0" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#5d3a1a">Bauen</text>'+
+        '<text x="0" y="44" text-anchor="middle" font-size="9.5" fill="#23303a" font-weight="700">'+lvl.name+'</text></g>';
+    }else{
+      innen = '<g transform="translate('+p.x+','+(p.y-40)+')">'+
+        '<rect x="-26" y="-34" width="52" height="66" fill="rgba(220,225,215,0.4)" stroke="#7a8890" stroke-width="2" stroke-dasharray="7 5" rx="4"/>'+
+        '<text x="0" y="-8" text-anchor="middle" font-size="24" fill="#7a8890">?</text>'+
+        '<rect x="-8" y="6" width="16" height="12" rx="2" fill="#7a8890"/>'+
+        '<path d="M-6 6 L-6 1 A6 6 0 0 1 6 1 L6 6" fill="none" stroke="#7a8890" stroke-width="2.5"/>'+
+        '<text x="0" y="44" text-anchor="middle" font-size="9.5" fill="#56636b" font-weight="700">'+lvl.name+'</text></g>';
+    }
+    return '<g class="grundstueck" data-i="'+i+'">'+innen+
+      '<text x="'+p.x+'" y="'+(p.y+34)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="#23303a" stroke="#ffffff" stroke-width="3" paint-order="stroke">'+lvl.land+'</text></g>';
+  }
+
+  function renderDorf(){
+    document.getElementById('dorf-szenerie').innerHTML = dorfSzenerie();
+    var gruppen = '';
+    for(var i=0;i<KERN.LEVELS.length;i++){ gruppen += dorfGrundstueck(i); }
+    document.getElementById('dorf-grundstuecke').innerHTML = gruppen;
+    document.getElementById('dorf-fortschritt').textContent = 'Häuser fertig: ' + fertige.size + '/5';
+    for(var j=0;j<KERN.LEVELS.length;j++){
+      var btn = document.getElementById('haus-'+j);
+      var entsperrt = j===0 || fertige.has(KERN.LEVELS[j-1].id);
+      var p = PLOTS[j];
+      btn.style.left = ((p.x-30)/360*100)+'%';
+      btn.style.top = ((p.y-56)/520*100)+'%';
+      btn.style.width = (60/360*100)+'%';
+      btn.style.height = (86/520*100)+'%';
+      btn.setAttribute('aria-label', KERN.LEVELS[j].name + ' (' + KERN.LEVELS[j].land + ')' +
+        (entsperrt ? ' – Bau starten' : ' – noch gesperrt'));
+      btn._entsperrt = entsperrt;
+    }
+    var hinweis = document.getElementById('dorf-hinweis');
+    if(fertige.size===0){
+      hinweis.textContent = 'Tippe auf den ersten Bauplatz, um dein erstes Haus zu bauen.';
+    }else if(fertige.size>=5){
+      hinweis.textContent = 'Alle fünf Häuser stehen! Tippe ein Haus an, um es noch einmal zu bauen.';
+    }else{
+      hinweis.textContent = 'Fertige Häuser stehen im Dorf. Tippe einen freien Bauplatz an, um weiterzubauen.';
+    }
+  }
+
+  /* ---------- Band ---------- */
+
+  function bandPunkt(index){
+    if(bandPunkte.length===0){
+      var pfad = document.getElementById('band-pfad');
+      var laenge = pfad.getTotalLength();
+      var kap = zustand ? zustand.kapazitaet : 4;
+      bandPunkte = [];
+      for(var i=0;i<kap;i++){
+        var pt = pfad.getPointAtLength(laenge * i / kap);
+        bandPunkte.push({x:pt.x, y:pt.y});
+      }
+    }
+    return bandPunkte[index % bandPunkte.length];
+  }
+
+  function positioniere(el, index){
+    var p = bandPunkt(index);
+    el.style.left = (p.x/3.6)+'%';
+    el.style.top = (p.y/1.5)+'%';
+  }
+
+  function erstelleTeilEl(uid, typ, slot, vonRect){
+    var el = document.createElement('div');
+    el.className = 'teil';
+    el.setAttribute('data-uid', uid);
+    el.innerHTML = '<svg viewBox="-18 -12 36 24">'+TEIL_SVG[typ]+'</svg>';
+    var bandWrap = document.getElementById('band-wrap').getBoundingClientRect();
+    if(vonRect){
+      el.style.left = ((vonRect.left + vonRect.width/2 - bandWrap.left)/bandWrap.width*100)+'%';
+      el.style.top = ((vonRect.top + vonRect.height/2 - bandWrap.top)/bandWrap.height*100)+'%';
+    }else{
+      positioniere(el, slot);
+    }
+    document.getElementById('band-teile').appendChild(el);
+    teileEls.set(uid, el);
+    if(vonRect && !RED){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ positioniere(el, slot); }); });
+    }
+    return el;
+  }
+
+  function leereBandEls(){
+    teileEls.forEach(function(el){ el.remove(); });
+    teileEls.clear();
+  }
+
+  function syncBand(){
+    leereBandEls();
+    if(!zustand) return;
+    for(var i=0;i<zustand.belt.length;i++){
+      var p = zustand.belt[i];
+      if(p) erstelleTeilEl(p.uid, p.typ, i, null);
+    }
+  }
+
+  /* ---------- Haus ---------- */
+
+  function hausSvgFuer(def){
+    var svg = '<g>'+HAEUSER[def.id].grund+'</g>';
+    var anker = '';
+    for(var s=0;s<def.stufen.length;s++){
+      var st = def.stufen[s];
+      var teile = HAEUSER[def.id].teile[st.id] || [];
+      for(var i=0;i<teile.length;i++){
+        var t = teile[i];
+        anker += '<g id="anker-'+st.id+'-'+i+'" transform="translate('+t.x+' '+t.y+') rotate('+t.rot+') scale('+t.sx+')"></g>';
+      }
+      anker += '<g id="deko-'+st.id+'" class="hidden">'+(HAEUSER[def.id].deko[st.id]||'')+'</g>';
+    }
+    return svg + anker;
+  }
+
+  function fuelleHausteil(stufeId, index){
+    var def = aktuellesLevel;
+    var teile = HAEUSER[def.id].teile[stufeId] || [];
+    var t = teile[index];
+    if(!t) return;
+    var anker = document.getElementById('anker-'+stufeId+'-'+index);
+    if(anker && !anker.innerHTML){
+      anker.innerHTML = '<g class="hausteil">'+TEIL_SVG[t.form]+'</g>';
+    }
+  }
+
+  function starteFlug(el, ev){
+    var von = el.getBoundingClientRect();
+    teileEls.delete(ev.uid);
+    el.remove();
+    if(RED){ fuelleHausteil(ev.stufe, ev.index); return; }
+    var anker = document.getElementById('anker-'+ev.stufe+'-'+ev.index);
+    if(!anker){ fuelleHausteil(ev.stufe, ev.index); return; }
+    var ziel = anker.getBoundingClientRect();
+    var flug = document.createElement('div');
+    flug.className = 'flugteil';
+    flug.innerHTML = '<svg viewBox="-18 -12 36 24">'+TEIL_SVG[ev.typ]+'</svg>';
+    flug.style.left = (von.left + von.width/2 - 13)+'px';
+    flug.style.top = (von.top + von.height/2 - 13)+'px';
+    document.body.appendChild(flug);
+    var anim = flug.animate([
+      {left:(von.left + von.width/2 - 13)+'px', top:(von.top + von.height/2 - 13)+'px'},
+      {left:(ziel.left + ziel.width/2 - 13)+'px', top:(ziel.top + ziel.height/2 - 13)+'px'}
+    ], {duration:480, easing:'cubic-bezier(.4,0,.6,1)'});
+    anim.onfinish = function(){
+      fuelleHausteil(ev.stufe, ev.index);
+      flug.remove();
+    };
+  }
+
+  /* ---------- Baustelle ---------- */
+
+  function starteLevel(id){
+    aktuellesLevel = null;
+    for(var i=0;i<KERN.LEVELS.length;i++){ if(KERN.LEVELS[i].id===id) aktuellesLevel = KERN.LEVELS[i]; }
+    if(!aktuellesLevel) return;
+    zustand = KERN.createState(id);
+    bandPunkte = [];
+    regelOffen = true;
+    pausiert = false;
+    document.getElementById('fertig-overlay').classList.add('hidden');
+    zeigeAnsicht('bau');
+    document.getElementById('level-name').textContent = aktuellesLevel.name;
+    document.getElementById('level-land').textContent = aktuellesLevel.land + ' · ' + aktuellesLevel.ort;
+    document.getElementById('regel-text').textContent = aktuellesLevel.regel;
+    document.getElementById('regel-hinweis').classList.remove('hidden');
+    document.getElementById('haus-svg').innerHTML = hausSvgFuer(aktuellesLevel);
+    renderKisten();
+    zeichneBand();
+    syncBand();
+    aktualisiereUI();
+    tickerStop();
+    tickerStart();
+  }
+
+  function renderKisten(){
+    var wrap = document.getElementById('kisten');
+    wrap.innerHTML = '';
+    for(var i=0;i<aktuellesLevel.kisten.length;i++){
+      var k = aktuellesLevel.kisten[i];
+      var btn = document.createElement('button');
+      btn.className = 'kiste';
+      btn.id = 'kiste-'+i;
+      btn.type = 'button';
+      var inhalt = '<span class="kiste-inhalt">';
+      for(var t=0;t<k.teile.length;t++){
+        var links = 44 - t*8;
+        inhalt += '<svg viewBox="-18 -12 36 24" style="left:'+links+'%;bottom:'+(t*5)+'px">'+TEIL_SVG[k.teile[t]]+'</svg>';
+      }
+      inhalt += '</span><span class="kiste-name">'+k.name+'</span>';
+      btn.innerHTML = inhalt;
+      btn.setAttribute('aria-label', 'Kiste: '+k.name+', '+k.teile.length+' Teile öffnen');
+      (function(index){ btn.addEventListener('click', function(){ kisteTippen(index); }); })(i);
+      wrap.appendChild(btn);
+    }
+  }
+
+  function zeichneBand(){
+    var slots = document.getElementById('band-slots');
+    var stationen = document.getElementById('band-stationen');
+    slots.innerHTML = '';
+    stationen.innerHTML = '';
+    var kap = aktuellesLevel.kapazitaet;
+    for(var i=0;i<kap;i++){
+      var p = bandPunkt(i);
+      slots.innerHTML += '<circle cx="'+p.x+'" cy="'+p.y+'" r="10" fill="#ffffff" fill-opacity="0.55" stroke="#8a8274" stroke-width="2"/>';
+    }
+    var mitte = {x:180, y:75};
+    aktuellesLevel.stufen.forEach(function(st){
+      st.slots.forEach(function(slot, si){
+        var p = bandPunkt(slot);
+        var dx = p.x - mitte.x, dy = p.y - mitte.y;
+        var len = Math.sqrt(dx*dx+dy*dy) || 1;
+        var ox = dx/len*20, oy = dy/len*20;
+        var gruppe = aktuellesLevel.stufen.filter(function(x){ return x.slots.indexOf(slot)>=0; });
+        var pos = gruppe.indexOf(st);
+        oy += (pos - (gruppe.length-1)/2) * 26;
+        var g = document.createElementNS('http://www.w3.org/2000/svg','g');
+        g.setAttribute('id','station-'+st.id+'-'+si);
+        g.setAttribute('transform','translate('+(p.x+ox)+' '+(p.y+oy)+')');
+        g.innerHTML = '<circle r="12" fill="#ffffff" stroke="#2e6d8f" stroke-width="2.5"/>'+
+          '<g transform="scale(0.42)">'+TEIL_SVG[st.typ]+'</g>';
+        stationen.appendChild(g);
+      });
+    });
+  }
+
+  function zeichneStationen(){
+    aktuellesLevel.stufen.forEach(function(st){
+      st.slots.forEach(function(slot, si){
+        var g = document.getElementById('station-'+st.id+'-'+si);
+        if(!g) return;
+        var farbe = '#2e6d8f', innen = '';
+      if(st.fertig){
+        farbe = '#3f7d3a';
+        innen = '<path d="M-5 0 L-1 5 L6 -5" fill="none" stroke="#3f7d3a" stroke-width="3" stroke-linecap="round"/>';
+      }else if(st.offen){
+        innen = '<text x="0" y="15" text-anchor="middle" font-size="9" font-weight="800" fill="#23303a">'+(st.bedarf-st.have)+'</text>';
+      }else{
+        farbe = '#7a8890';
+        innen = '<rect x="-4" y="-6" width="8" height="8" fill="#7a8890"/>';
+      }
+      g.innerHTML = '<circle r="12" fill="#ffffff" stroke="'+farbe+'" stroke-width="2.5"/>'+
+        '<g transform="scale(0.42)">'+TEIL_SVG[st.typ]+'</g>'+innen;
+      });
+    });
+  }
+
+  function bedarfsZeilen(){
+    var html = '';
+    var offene = KERN.offeneBedarfe(zustand);
+    offene.forEach(function(st){
+      var punkte = '';
+      for(var i=0;i<st.bedarf;i++){ punkte += (i<st.have ? '●' : '○'); }
+      html += '<div class="bedarf-zeile" id="bedarf-'+st.id+'">'+
+        '<svg viewBox="-18 -12 36 24" style="width:22px;height:16px">'+TEIL_SVG[st.typ]+'</svg>'+
+        '<b>'+st.name+'</b><span class="punkte">'+punkte+'</span><span>'+st.have+'/'+st.bedarf+'</span></div>';
+    });
+    var naechste = zustand.stufen.filter(function(st){ return !st.offen && !st.fertig; })[0];
+    if(naechste){
+      html += '<div class="bedarf-zeile gesperrt" id="bedarf-'+naechste.id+'">'+
+        '<svg viewBox="-18 -12 36 24" style="width:22px;height:16px">'+TEIL_SVG[naechste.typ]+'</svg>'+
+        '<b>Danach: '+naechste.name+'</b><span>'+naechste.bedarf+'×</span></div>';
+    }
+    return html;
+  }
+
+  function aktualisiereUI(){
+    if(!zustand || !aktuellesLevel) return;
+    document.getElementById('bedarf').innerHTML = bedarfsZeilen();
+    document.getElementById('status').textContent =
+      'Freie Plätze: ' + KERN.frei(zustand) + '/' + zustand.kapazitaet;
+    var kistenBtns = document.querySelectorAll('#kisten .kiste');
+    zustand.kisten.forEach(function(k, i){
+      if(kistenBtns[i]){
+        kistenBtns[i].classList.toggle('offen', k.offen);
+        if(k.offen) kistenBtns[i].setAttribute('aria-label', 'Kiste: '+k.name+' (leer)');
+      }
+    });
+    var bl = document.getElementById('blockade');
+    if(zustand.blockade){
+      bl.classList.remove('hidden');
+      document.getElementById('blockade-text').textContent = zustand.blockade.text;
+      document.getElementById('ruecknahme').disabled = zustand.historie.length===0;
+    }else{
+      bl.classList.add('hidden');
+    }
+    zeichneStationen();
+    zustand.stufen.forEach(function(st){
+      var deko = document.getElementById('deko-'+st.id);
+      if(deko){ deko.classList.toggle('hidden', !st.fertig); }
+    });
+  }
+
+  function kisteTippen(index){
+    if(!zustand || zustand.fertig) return;
+    var k = zustand.kisten[index];
+    if(!k) return;
+    var ergebnis = KERN.openBox(zustand, k.id);
+    if(ergebnis.ok){
+      var kasten = document.getElementById('kiste-'+index).getBoundingClientRect();
+      ergebnis.events[0].teile.forEach(function(t){
+        erstelleTeilEl(t.uid, t.typ, t.slot, kasten);
+      });
+      aktualisiereUI();
+    }else if(ergebnis.grund==='platz'){
+      toast('Kein Platz auf dem Band – die Kiste bleibt geschlossen.');
+    }else if(ergebnis.grund==='offen' || ergebnis.grund==='leer'){
+      toast('Diese Kiste ist leer.');
+    }
+  }
+
+  function ruecknahme(){
+    if(!zustand) return;
+    var ergebnis = KERN.undo(zustand);
+    if(ergebnis.ok){
+      syncBand();
+      aktualisiereUI();
+    }
+  }
+
+  function tick(){
+    if(pausiert || !zustand || zustand.fertig) return;
+    var ergebnis = KERN.advance(zustand);
+    var akzeptiert = new Map();
+    ergebnis.events.forEach(function(ev){
+      if(ev.art==='bau') akzeptiert.set(ev.uid, ev);
+    });
+    if(akzeptiert.size>0){
+      akzeptiert.forEach(function(ev, uid){
+        var el = teileEls.get(uid);
+        if(el) starteFlug(el, ev);
+      });
+    }
+    zustand.belt.forEach(function(p, i){
+      if(!p) return;
+      var el = teileEls.get(p.uid);
+      if(el && !akzeptiert.has(p.uid)) positioniere(el, i);
+    });
+    aktualisiereUI();
+    if(zustand.fertig){
+      setTimeout(zeigeFertig, 250);
+    }
+  }
+
+  var TICK_MS = 220;
+  var naechsterTick = 0;
+
+  function holAuf(){
+    if(pausiert || !zustand){ naechsterTick = performance.now() + TICK_MS; return; }
+    var jetzt = performance.now();
+    var nachholen = 0;
+    while(jetzt >= naechsterTick && nachholen < 40){
+      tick();
+      naechsterTick += TICK_MS;
+      nachholen++;
+      if(!zustand || zustand.fertig) break;
+    }
+    if(nachholen >= 40) naechsterTick = jetzt + TICK_MS;
+  }
+
+  function tickerStart(){
+    if(ticker) return;
+    naechsterTick = performance.now() + TICK_MS;
+    ticker = setInterval(holAuf, TICK_MS);
+  }
+  function tickerStop(){ if(ticker){ clearInterval(ticker); ticker = null; } }
+
+  /* ---------- Overlays ---------- */
+
+  var fertigTimer = null;
+
+  function zeigeFertig(){
+    if(!zustand || !zustand.fertig) return;
+    pausiert = true;
+    tickerStop();
+    fertige.add(zustand.levelId);
+    KERN.saveVillage(speicher, Array.from(fertige));
+    var mini = document.createElement('div');
+    mini.innerHTML = '<svg viewBox="-30 -30 60 60" style="width:100%;height:100%">'+
+      '<g transform="translate(0,6) scale(1.5)">'+MINIS[zustand.levelId]+'</g></svg>';
+    document.getElementById('fertig-haus').innerHTML = '';
+    document.getElementById('fertig-haus').appendChild(mini.firstChild);
+    document.getElementById('fertig-text').textContent =
+      aktuellesLevel.name + ' · ' + aktuellesLevel.land;
+    document.getElementById('fertig-overlay').classList.remove('hidden');
+    clearTimeout(fertigTimer);
+    fertigTimer = setTimeout(wechsleZuDorf, 2000);
+  }
+
+  function wechsleZuDorf(){
+    clearTimeout(fertigTimer);
+    fertigTimer = null;
+    pausiert = false;
+    tickerStop();
+    zustand = null;
+    bandPunkte = [];
+    KERN.saveVillage(speicher, Array.from(fertige));
+    document.getElementById('fertig-overlay').classList.add('hidden');
+    renderDorf();
+    zeigeAnsicht('dorf');
+  }
+
+  function hilfeZeigen(){
+    pausiert = true;
+    tickerStop();
+    document.getElementById('hilfe-allgemein').innerHTML =
+      'Tippe eine <b>Kiste</b> an: Ihre Ladung fährt auf dem Band im Kreis zur Baustelle. '+
+      'Die <b>Stationen</b> am Haus nehmen nur Teile an, die gerade verbaut werden. '+
+      'Alles andere bleibt im Umlauf und belegt Platz. Ist das Band blockiert, hilft Warten nicht – '+
+      'nimm mit <b>Rücknahme</b> die letzte Lieferung zurück. Jedes angenommene Teil ist am Haus sichtbar.';
+    document.getElementById('hilfe-levelregel').innerHTML = aktuellesLevel ?
+      '<b>Dieses Haus:</b> '+aktuellesLevel.regel : '';
+    document.getElementById('hilfe-overlay').classList.remove('hidden');
+  }
+
+  function hilfeSchliessen(){
+    document.getElementById('hilfe-overlay').classList.add('hidden');
+    pausiert = false;
+    if(zustand && !zustand.fertig) tickerStart();
+  }
+
+  /* ---------- Ereignisse ---------- */
+
+  // Jede Eingabe holt das Band auf den aktuellen Zeitpunkt (deterministisch,
+  // gleiche Tickfolge wie der Taktgeber – nur ohne Wartezeit).
+  document.addEventListener('click', holAuf, true);
+
+  document.getElementById('haus-0').addEventListener('click', function(){ if(this._entsperrt) starteLevel(KERN.LEVELS[0].id); else toast('Erst das vorige Haus fertigstellen.'); });
+  document.getElementById('haus-1').addEventListener('click', function(){ if(this._entsperrt) starteLevel(KERN.LEVELS[1].id); else toast('Erst das vorige Haus fertigstellen.'); });
+  document.getElementById('haus-2').addEventListener('click', function(){ if(this._entsperrt) starteLevel(KERN.LEVELS[2].id); else toast('Erst das vorige Haus fertigstellen.'); });
+  document.getElementById('haus-3').addEventListener('click', function(){ if(this._entsperrt) starteLevel(KERN.LEVELS[3].id); else toast('Erst das vorige Haus fertigstellen.'); });
+  document.getElementById('haus-4').addEventListener('click', function(){ if(this._entsperrt) starteLevel(KERN.LEVELS[4].id); else toast('Erst das vorige Haus fertigstellen.'); });
+  document.getElementById('dorf').addEventListener('click', wechsleZuDorf);
+  document.getElementById('neustart').addEventListener('click', function(){ if(aktuellesLevel) starteLevel(aktuellesLevel.id); });
+  document.getElementById('ruecknahme').addEventListener('click', ruecknahme);
+  document.getElementById('hilfe').addEventListener('click', hilfeZeigen);
+  document.getElementById('hilfe-dorf').addEventListener('click', hilfeZeigen);
+  document.getElementById('hilfe-zu').addEventListener('click', hilfeSchliessen);
+  document.getElementById('regel-zu').addEventListener('click', function(){ regelOffen=false; document.getElementById('regel-hinweis').classList.add('hidden'); });
+  document.getElementById('weiter').addEventListener('click', wechsleZuDorf);
+  document.getElementById('nochmal').addEventListener('click', function(){ clearTimeout(fertigTimer); fertigTimer=null; if(aktuellesLevel) starteLevel(aktuellesLevel.id); });
+
+  renderDorf();
+  zeigeAnsicht('dorf');
+})();
+</script>
+</body>
+</html>
