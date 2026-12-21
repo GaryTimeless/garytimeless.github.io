@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{color:#113754;font:600 16px ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif;background:#a5e0f7}
 body{margin:0;min-height:100svh;background:url(landschaft.svg) center bottom / max(100%,1150px) auto no-repeat,linear-gradient(#8ed7fa,#daf4ff 59%,#fff8df)}
-header,main{max-width:1480px;width:94%;margin:auto}
+header,main{max-width:1620px;width:94%;margin:auto}
 header,header h2,header a{display:flex;align-items:center}
 header{padding:26px 0 8px;justify-content:space-between}
 header h2{font-size:clamp(15px,2.1vw,25px);letter-spacing:-.055em;font-weight:850;gap:.45em;margin:0}
@@ -17,13 +17,16 @@ main{text-align:center;padding:clamp(24px,6svh,85px) 0 125px}
 h1,.ticket h2{font-weight:900;letter-spacing:-.035em;line-height:1.05;margin:0}
 h1{font-size:min(5.1vw,65px);text-shadow:0 .06em #fff9;position:relative}
 .intro p{font-size:clamp(17px,1.8vw,23px);margin:14px 0 0}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.8vw,28px);padding:0 6px}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.5vw,25px);padding:0 6px}
 .ticket{background:#fffdf4;position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 10px 24px;border-radius:10px;box-shadow:0 2px 0 #e7d5ac,0 6px 0 -2px #fff3da,0 14px 22px -8px #103a5060;transform:rotate(var(--angle));transition:transform .23s}
 .candy{--angle:-2.3deg;--paint:#aa2852;--edge:#731632}
 .tour{--angle:.7deg;--paint:#116397;--edge:#103d64;top:10px}
 .build{--angle:-.8deg;--paint:#137258;--edge:#0b4d38}
 .sudoku{--angle:1deg;--paint:#ac4219;--edge:#762b0c}
-.camp{--angle:2deg;--paint:#526828;--edge:#304615}
+.market{--angle:2deg;--paint:#714292;--edge:#4c2468}
+.market .view{object-position:30% center}
+.market .piece{width:34%;transform:translateY(103%) rotate(-12deg)}
+.camp{--angle:-1deg;--paint:#526828;--edge:#304615}
 .camp .view{object-position:88% center}
 .camp .piece{width:37%;transform:translateY(88%) rotate(-7deg)}
 .sudoku .view{object-position:79% center}
@@ -40,17 +43,15 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.
 .tour .piece{width:37%;transform:translateY(88%) rotate(-8deg)}
 .build .piece{left:5%;width:32%;transform:translateY(106%);border-radius:0 0 35% 35%;overflow:hidden}
 .info{padding:clamp(25px,3vw,40px) 4px 20px;flex:1}
-.ticket h2{font-size:clamp(20px,1.75vw,28px);color:var(--paint)}
+.ticket h2{font-size:clamp(18px,1.45vw,26px);color:var(--paint)}
 .ticket p{max-width:31ch;margin:12px auto 0;font-size:clamp(15px,1.2vw,16px);line-height:1.4;font-weight:550}
 .ticket span{background:var(--paint);box-shadow:0 4px var(--edge);color:white;display:flex;align-items:center;justify-content:center;gap:12px;min-height:47px;font-weight:850;font-size:18px;border-radius:24px;width:70%}
 .ticket span:before{content:"";border-block:7px solid transparent;border-left:11px solid}
 @media(hover:hover){.ticket:hover{transform:translateY(-9px) rotate(0);z-index:1}}
 .ticket:active span{translate:0 3px;box-shadow:0 1px var(--edge)}
-@media(min-width:691px) and (max-width:1199px){
+@media(min-width:691px) and (max-width:1239px){
  main{max-width:930px}
- nav{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:36px}
- .ticket{grid-column:span 2}
- .ticket.sudoku{grid-column:2/span 2}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
  .ticket h2{font-size:clamp(19px,2.6vw,27px)}
 }
 @media(max-width:690px){
