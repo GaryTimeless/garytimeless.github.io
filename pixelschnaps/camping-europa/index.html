@@ -33,11 +33,16 @@ aside{display:flex;flex-direction:column;min-width:0}
 #scene:before,#landscape:before{content:'';position:absolute;inset:0;background:linear-gradient(#062a38b8,transparent 48%,#112e3040);z-index:-1}
 #scene .row{padding:16px 10px 0}
 .arrow{border-radius:50%;background:#102e2db8;width:40px;min-height:40px;padding:0}
-#country{display:block;color:white;text-shadow:0 2px 6px #002825;padding:0;max-width:80%}
+.location{position:relative;max-width:calc(100% - 80px)}
+#treeName:after{content:"?";display:grid;place-items:center;background:var(--green);color:white;border-radius:50%;width:21px;height:21px;font-weight:900}
+#treeName{min-height:28px}
+.specimen{display:grid;place-items:center;background:linear-gradient(#ecf2da,#d8e6bf);border-radius:16px;padding:12px}
+.specimen img{width:100%;height:clamp(94px,21svh,184px);filter:drop-shadow(0 4px 3px #253c2726)}
+#country{display:block;margin:auto;min-height:0;color:white;text-shadow:0 2px 6px #002825;padding:0;max-width:100%}
 #country strong{font-size:clamp(24px,3vw,34px)}
 #country svg{width:19px}
 #country small{display:block;letter-spacing:.16em;font-size:11px;text-transform:uppercase;margin-bottom:4px}
-#treeName{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 0;padding:2px 12px 2px 8px;width:fit-content;background:var(--paper);color:var(--ink);font-size:15px;font-weight:800;line-height:1;border-radius:20px;text-shadow:none;box-shadow:0 2px 5px #163e3838}
+#treeName{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 0;padding:3px 5px 3px 8px;width:fit-content;background:var(--paper);color:var(--ink);font-size:15px;font-weight:800;line-height:1;border-radius:20px;text-shadow:none;box-shadow:0 2px 5px #163e3838}
 #treeName img{width:24px;height:26px}
 #heroTent{width:47%;position:absolute;bottom:2%;left:4%;filter:drop-shadow(0 6px 5px #35220888)}
 #tiers,#modes{background:#e8e4cf;border-radius:15px;gap:3px;padding:4px}
@@ -118,7 +123,7 @@ dialog p{line-height:1.45;margin:10px 0;font-weight:550}
  #scene{flex:none;min-height:0;height:clamp(81px,calc(100svh - 666px),148px);border-radius:14px;background-position:60% 65%}
  #scene .row{padding:6px 7px 0}
  #country small{margin-bottom:1px;font-size:10px}
- #treeName{margin-top:3px;font-size:14px;gap:4px;padding:1px 10px 1px 6px}
+ #treeName{margin-top:3px;font-size:14px;gap:4px;padding:1px 4px 1px 6px}
  #treeName img{width:20px;height:21px}
  #heroTent{pointer-events:none}
  #country,.arrow{position:relative}
@@ -172,7 +177,7 @@ dialog p{line-height:1.45;margin:10px 0;font-weight:550}
 <header><div><svg class="logo" viewBox="0 0 80 64" aria-hidden="true"><circle cx="45" cy="27" r="23" fill="#ffbf44"/><path fill="#83b8a0" d="M5 54 28 12 53 54M33 53 54 19 77 54"/><path fill="#fffbed" d="M19 28 28 12 39 30 30 25 26 29 24 24M47 29 54 19 63 32 55 28 52 31"/><path d="M2 54 13 32 24 54M56 54 69 27 80 54" fill="#214f37"/><path fill="#fff4d8" d="M14 58 34 29 68 58Z"/><path fill="#eb7e28" d="M34 29 49 31 68 58 51 58Z"/><path fill="#163e38" d="M26 58 34 41 41 58Z"/></svg><h1>Camping <em>Europa</em></h1></div>
 <div><button id="album"></button><button id="help" aria-label="Spielregeln">?</button></div></header>
 <div id="book"><aside>
-<div id="scene"><img id="heroTent" alt=""><div class="row"><button id="prev" class="arrow" aria-label="Vorheriges Land"></button><button id="country" aria-label="Land wählen"></button><button id="next" class="arrow" aria-label="Nächstes Land"></button></div></div>
+<div id="scene"><img id="heroTent" alt=""><div class="row"><button id="prev" class="arrow" aria-label="Vorheriges Land"></button><div class="location"><button id="country" aria-label="Land wählen"></button><button id="treeName" aria-haspopup="dialog"></button></div><button id="next" class="arrow" aria-label="Nächstes Land"></button></div></div>
 <div id="tiers" aria-label="Schwierigkeit"></div>
 <div id="note"></div>
 </aside>
@@ -302,7 +307,9 @@ function start(id){
  index=data.index=id;c=Math.floor(id/3);tier=id%3;b=boards[id];n=b.n;r=data.rounds[id]
  $('dialog').close()
  document.documentElement.style.setProperty('--scene','url("'+art['view'+c]+'")')
- $('country').innerHTML='<small>Land '+(c+1)+' von 10</small><strong>'+countries[c]+' '+icon('down')+'</strong><span id="treeName">'+img('tree'+c)+trees[c]+'</span>'
+ $('country').innerHTML='<small>Land '+(c+1)+' von 10</small><strong>'+countries[c]+' '+icon('down')+'</strong>'
+ $('treeName').innerHTML=img('tree'+c)+trees[c]
+ $('treeName').setAttribute('aria-label','Mehr über den Baum erfahren – '+trees[c])
  $('country').setAttribute('aria-label',countries[c]+', Baumart '+trees[c]+', Land '+(c+1)+' von 10, Land wählen')
  $('heroTent').src=art['tent'+c]
  $('tent').innerHTML=img('tent'+c)+'Zelt'
@@ -381,6 +388,22 @@ for(const [id,symbol] of Object.entries({prev:'prev',next:'next',undo:'undo'}))$
 $('grass').innerHTML=icon('leaf')+'Gras'
 $('prev').onclick=()=>start((index+27)%30)
 $('next').onclick=()=>start((index+3)%30)
+const forest=[
+ ['Die Birke hat eine helle Rinde mit dunklen Strichen.','Woher kommt das Weiß? In der Rinde steckt ein Stoff namens Betulin. Er gibt dem Stamm seine helle Farbe.'],
+ ['Die Krone einer älteren Pinie breitet sich wie ein großer Sonnenschirm aus.','Kennst du Pinienkerne aus Pesto? Das sind die Samen der Pinie. Sie verstecken sich in den großen Zapfen.'],
+ ['Der Stamm der Platane sieht aus wie ein Puzzle aus grauen, grünen und hellbraunen Flecken.','Die äußere Rinde löst sich in Platten ab. Darunter kommen hellere Stellen zum Vorschein. So verändert sich das Muster immer wieder.'],
+ ['An den Zweigen hängen Eicheln. Jede sitzt in einem kleinen Becher, der wie eine Mütze aussieht.','Der Eichelhäher versteckt Eicheln als Wintervorrat. Aus vergessenen Verstecken können junge Eichen wachsen.'],
+ ['Die schmalen Blätter sind oben dunkelgrün und unten silbrig.','Wenn der Wind die Blätter umdreht, blitzt ihre helle Unterseite auf. Dann sieht es aus, als würden silberne Wellen durch den Baum laufen.'],
+ ['Die Korkeiche trägt eine dicke, rissige Rinde. Nach der Ernte leuchtet der Stamm rotbraun.','Aus der Rinde entstehen zum Beispiel Flaschenkorken. Fachleute schälen die äußere Schicht vorsichtig ab. Sie wächst wieder nach.'],
+ ['Die Fichte hat kurze, spitze Nadeln und lange Zapfen, die nach unten hängen.','Bei der Tanne stehen die Zapfen aufrecht auf den Zweigen. Schau beim nächsten Waldspaziergang einmal nach oben!'],
+ ['Eicheln und die buchtigen Ränder der Blätter verraten dir die Eiche.','Eine alte Eiche ist ein Zuhause für viele Tiere. Raupen fressen ihre Blätter und Käferlarven finden im abgestorbenen Holz Nahrung.'],
+ ['Viele weiche Nadeln sitzen an den kurzen Zweigen wie kleine Pinsel zusammen.','Im Herbst färben sich die Nadeln der Lärche goldgelb und fallen ab. Im Frühling bekommt sie ein neues hellgrünes Kleid.'],
+ ['An älteren Korkeichen erkennst du tiefe Furchen in der dicken Rinde.','Der Kork wirkt wie ein Schutzmantel gegen Hitze. So kann die Korkeiche nach einem Feuer wieder austreiben.']
+]
+$('treeName').onclick=()=>{
+ const [feature,fact]=forest[c]
+ modal(trees[c],'<div class="specimen">'+img('tree'+c)+'</div><p><b>So erkennst du den Baum</b><br>'+feature+'</p><p>'+fact+'</p>','Zurück zum Spiel')
+}
 $('country').onclick=places
 $('album').onclick=album
 $('close').onclick=()=>$('dialog').close()
