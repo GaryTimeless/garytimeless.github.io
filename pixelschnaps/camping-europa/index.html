@@ -37,6 +37,8 @@ aside{display:flex;flex-direction:column;min-width:0}
 #country strong{font-size:clamp(24px,3vw,34px)}
 #country svg{width:19px}
 #country small{display:block;letter-spacing:.16em;font-size:11px;text-transform:uppercase;margin-bottom:4px}
+#treeName{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 0;padding:2px 12px 2px 8px;width:fit-content;background:var(--paper);color:var(--ink);font-size:15px;font-weight:800;line-height:1;border-radius:20px;text-shadow:none;box-shadow:0 2px 5px #163e3838}
+#treeName img{width:24px;height:26px}
 #heroTent{width:47%;position:absolute;bottom:2%;left:4%;filter:drop-shadow(0 6px 5px #35220888)}
 #tiers,#modes{background:#e8e4cf;border-radius:15px;gap:3px;padding:4px}
 #tiers{margin:15px 0}
@@ -114,7 +116,12 @@ dialog p{line-height:1.45;margin:10px 0;font-weight:550}
  #help{width:38px}
  #book{display:block;border-radius:20px;padding:9px 12px}
  #scene{flex:none;min-height:0;height:clamp(81px,calc(100svh - 666px),148px);border-radius:14px;background-position:60% 65%}
- #scene .row{padding:7px}
+ #scene .row{padding:6px 7px 0}
+ #country small{margin-bottom:1px;font-size:10px}
+ #treeName{margin-top:3px;font-size:14px;gap:4px;padding:1px 10px 1px 6px}
+ #treeName img{width:20px;height:21px}
+ #heroTent{pointer-events:none}
+ #country,.arrow{position:relative}
  #country strong{font-size:25px}
  #heroTent{width:23%;max-height:54%;bottom:1%;left:8%}
  #note{display:none}
@@ -155,6 +162,9 @@ dialog p{line-height:1.45;margin:10px 0;font-weight:550}
  #msg{min-height:39px;font-size:12px;padding:3px}
  #reset{min-height:26px}
  #modes button{min-height:36px}
+}
+@media(max-width:800px) and (max-height:750px),(max-width:380px) and (max-height:590px){
+ #country small{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
 </style>
@@ -284,7 +294,7 @@ function update(){
  })
  $('undo').disabled=!r.history.length
  $('hint').innerHTML=finished?icon('paw')+'Tier':icon('hint')+'Tipp'
- $('note').innerHTML='<h2>'+img('tree'+c)+a.length+' von '+b.trees.length+' Zelten</h2><p>Jedes Zelt braucht einen eigenen Baum direkt daneben. Zelte dürfen sich auch über Eck nicht berühren.</p><p><b>'+trees[c]+' · '+progress(c)+' von 3 Tieren entdeckt</b></p>'
+ $('note').innerHTML='<h2>'+img('tree'+c)+a.length+' von '+b.trees.length+' Zelten</h2><p>Jedes Zelt braucht einen eigenen Baum direkt daneben. Zelte dürfen sich auch über Eck nicht berühren.</p><p><b>'+progress(c)+' von 3 Tieren entdeckt</b></p>'
  $('tent').disabled=$('grass').disabled=finished
  msg(finished?'Geschafft! Dein Tier ist im Album.':!a.length&&mode==='tent'?'Tippe direkt neben einen Baum. Die Zahlen zeigen, wie viele Zelte in jede Reihe und Spalte gehören.':a.length+' / '+b.trees.length+' Zelte · '+(mode==='tent'?'Lass zwischen Zelten immer Abstand.':'Markiere Felder, die frei bleiben sollen.'))
 }
@@ -292,8 +302,8 @@ function start(id){
  index=data.index=id;c=Math.floor(id/3);tier=id%3;b=boards[id];n=b.n;r=data.rounds[id]
  $('dialog').close()
  document.documentElement.style.setProperty('--scene','url("'+art['view'+c]+'")')
- $('country').innerHTML='<small>Land '+(c+1)+' von 10</small><strong>'+countries[c]+' '+icon('down')+'</strong>'
- $('country').setAttribute('aria-label',countries[c]+', Land wählen')
+ $('country').innerHTML='<small>Land '+(c+1)+' von 10</small><strong>'+countries[c]+' '+icon('down')+'</strong><span id="treeName">'+img('tree'+c)+trees[c]+'</span>'
+ $('country').setAttribute('aria-label',countries[c]+', Baumart '+trees[c]+', Land '+(c+1)+' von 10, Land wählen')
  $('heroTent').src=art['tent'+c]
  $('tent').innerHTML=img('tent'+c)+'Zelt'
  const board=$('board')
