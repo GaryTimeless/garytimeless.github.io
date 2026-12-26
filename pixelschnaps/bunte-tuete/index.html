@@ -70,6 +70,11 @@ dialog:has(.pages){width:min(95vw,420px);max-width:95vw;padding:16px}
 .atlas button.destination{padding:5px 6px;gap:4px;overflow-wrap:anywhere}
 @media(max-width:365px),(max-height:480px){.atlas button.destination{font-size:11.5px;padding:4px 3px}.atlas button small{font-size:11px}.atlas button b{padding:4px 2px;min-width:19px}}
 @media(min-aspect-ratio:11/10) and (max-width:680px){.atlas{grid-template-columns:1.35fr 1fr 1fr}}
+#score small{font-size:.92em;letter-spacing:-.03em}
+#score{box-shadow:none;background:#f4dfae;padding:.45em .6em;border-radius:.75em;white-space:nowrap;line-height:1.35;min-height:44px}
+.result{display:block;margin:15px auto 0;background:#f5e1b7;border-radius:14px;padding:12px;line-height:1.55;font-size:15px}
+.result strong{color:#883c16;font-size:19px}
+dialog button.repeat{color:#522f1a;background:#ffe5af;box-shadow:0 3px #cfab69}
 </style>
 <main><section><figure><button id="book">Naschbuch</button><button id="route">Länder</button><b id="brand"></b><h1 id="shop"></h1><div id="place"></div></figure>
 <header><aside><div id="guest"></div><strong id="person"></strong></aside><div><div id="ask"></div><div id="orders"></div></div></header>
@@ -326,7 +331,15 @@ const requests=[
 ]
 const goals=[{0:3},{0:6,3:3},{0:9,1:6},{5:6},{5:6,2:6},{5:9,4:6,0:3},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,3:6},{2:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6},{0:6},{1:6,2:6},{3:6,4:6,5:6}]
 const fresh=l=>({l,b:start([101,119,123,132,144,166,170,184,201,192,210,212,221,283,243,255,271,298,285,292,303,323,330,371,342,351,817,372,382,404,402,411,443,435,453,466,473,478,524][l]),left:{...goals[l]},n:0})
-let hints=[];let s=fresh(0), last=null, busy=false, pick=-1, drag
+const ratings=[{"seed":0,"limits":[3,2,1],"min":1},{"seed":201003,"limits":[5,4,3],"min":3},{"seed":202074,"limits":[7,5,3],"min":3},{"seed":203171,"limits":[5,4,3],"min":3},{"seed":204041,"limits":[8,6,4],"min":3},{"seed":0,"limits":[12,10,8],"min":4},{"seed":206015,"limits":[4,3,2],"min":2},{"seed":207150,"limits":[8,6,4],"min":3},{"seed":208005,"limits":[11,9,7],"min":4},{"seed":209022,"limits":[4,3,2],"min":2},{"seed":210004,"limits":[8,6,4],"min":4},{"seed":0,"limits":[12,10,8],"min":5},{"seed":212004,"limits":[4,3,2],"min":2},{"seed":213079,"limits":[8,6,4],"min":4},{"seed":0,"limits":[11,9,7],"min":3},{"seed":215018,"limits":[4,3,2],"min":2},{"seed":216076,"limits":[8,6,4],"min":4},{"seed":217160,"limits":[12,10,8],"min":4},{"seed":218083,"limits":[4,3,2],"min":2},{"seed":219171,"limits":[9,7,5],"min":4},{"seed":220069,"limits":[12,10,8],"min":5},{"seed":221078,"limits":[4,3,2],"min":2},{"seed":222065,"limits":[8,6,4],"min":3},{"seed":223036,"limits":[11,9,7],"min":4},{"seed":224016,"limits":[4,3,2],"min":2},{"seed":225038,"limits":[8,6,4],"min":4},{"seed":520008,"limits":[12,10,8],"extra":true,"min":6},{"seed":227172,"limits":[4,3,2],"min":2},{"seed":228064,"limits":[8,6,4],"min":4},{"seed":229114,"limits":[11,9,7],"min":4},{"seed":230111,"limits":[4,3,2],"min":2},{"seed":231049,"limits":[8,6,4],"min":3},{"seed":232096,"limits":[12,10,8],"min":5},{"seed":233147,"limits":[4,3,2],"min":2},{"seed":234013,"limits":[8,6,4],"min":4},{"seed":905193,"limits":[12,10,8],"min":5},{"seed":236032,"limits":[4,3,2],"min":2},{"seed":237117,"limits":[8,6,4],"min":4},{"seed":238159,"limits":[12,10,8],"min":4}]
+function order(l){
+ const a=fresh(l)
+ if(!ratings)return a
+ if(ratings[l].extra)a.left={3:9,4:9,5:9}
+ if(ratings[l].seed)a.b=start(ratings[l].seed)
+ return {...a,edition:2}
+}
+let hints=[];let s=order(0), last=null, busy=false, pick=-1, drag
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
 const slot=c=>key+'-city-'+c
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));localStorage.setItem(slot(city()),JSON.stringify(s))}catch{}}
@@ -339,6 +352,18 @@ const icon=t=>{
  return '<i style="--x:'+(id%4*100/3)+'%;--y:'+Math.floor(id/4)*100/3+'%"></i>'
 }
 const par=()=>[2,5,9,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12,4,8,12][s.l]
+const rated=()=>ratings&&s.edition===2
+const marks=()=>rated()?ratings[s.l].limits:[par()]
+const movesText=n=>n+(n===1?' Zug':' Züge')
+const bestKey=()=>key+'-best-'+(rated()?'2':'1')+'-'+s.l
+function best(){try{return Number(localStorage.getItem(bestKey()))||0}catch{return 0}}
+const medals=n=>marks().filter(t=>n<=t).length
+function details(){
+ if(busy)return
+ const old=best()
+ modal('Sterne sammeln',marks().map((t,i)=>'★'.repeat(i+1)+' · bis '+movesText(t)).join('<br>')+
+ '<br><br>'+(old?'Bestleistung · '+movesText(old):'Noch keine Bestleistung')+'<br>Du kannst die Tüte auch mit mehr Zügen füllen.'+(rated()?'':'<br>Du spielst noch die alte Bestellung. Bei einem Neustart bekommst du das neue Feld.'),'Weiterspielen',()=>{},false)
+}
 const promptText=()=>s.n?'Vier in einer Reihe räumen ein Kreuz ab!':'Tausche Nachbarn. Bilde Reihen aus mindestens 3 gleichen Süßigkeiten.'
 function draw(msg=promptText(),b=s.b,mark=[]){
  const c=city(),names=stock[c]
@@ -353,8 +378,9 @@ function draw(msg=promptText(),b=s.b,mark=[]){
  $('person').textContent=guests[s.l]
  $('guest').style.setProperty('--guest',s.l%6*20+'%')
  $('ask').textContent=requests[s.l]
- $('orders').innerHTML=Object.entries(s.left).map(([t,n])=>'<span aria-label="'+names[t]+'">'+icon(t)+' '+(n||'✓')+'</span>').join('')+'<div id="score"></div>'
- $('score').innerHTML=s.n+(s.n===1?' Zug':' Züge')+'<br><small>★ bis '+par()+' Züge</small>'
+ $('orders').innerHTML=Object.entries(s.left).map(([t,n])=>'<span aria-label="'+names[t]+'">'+icon(t)+' '+(n||'✓')+'</span>').join('')+'<button id="score" aria-label="Züge, Sterne und Bestleistung"></button>'
+ $('score').innerHTML=movesText(s.n)+' <small>ⓘ</small><br><small>'+(rated()?'★ '+marks()[0]+' · ★★ '+marks()[1]+' · ★★★ '+marks()[2]:'★ bis '+marks()[0])+'</small>'
+ $('score').onclick=details
  $('msg').textContent=msg
  $('undo').disabled=!last
  Array.from(tray.children).forEach((el,j)=>{
@@ -370,7 +396,7 @@ function modal(title,text,action,fn,cancel=true){
  if(cancel)box.children[3].onclick=()=>box.close()
  box.showModal()
 }
-function restart(l){last=null;hints=[];pick=-1;s=fresh(l);save();draw()}
+function restart(l){last=null;hints=[];pick=-1;s=order(l);save();draw()}
 function finish(){
  if(!won())return
  const c=city(),next=(c+1)%cities.length,end=s.l%3===2
@@ -397,7 +423,17 @@ function finish(){
    try{localStorage.setItem(key+'-done-'+c,'1')}catch{}
    if(next===0)text=cities[c]+' geschafft! Zurück nach '+cities[0]+'.'
  }
- modal((s.n<=par()?'★ ':'')+title,text,action,()=>end?visit(next):restart(s.l+1),false)
+ const earned=medals(s.n),old=best(),record=!old||s.n<old
+ if(record)try{localStorage.setItem(bestKey(),String(s.n))}catch{}
+ const perfect=rated()&&s.n===ratings[s.l].min
+ const praise=perfect?'Perfekt!':record&&old?'Neue Bestleistung!':earned===3?'Fantastisch!':earned===2?'Sehr gut!':earned?'Prima!':'Tüte gefüllt!'
+ const nextStar=marks()[earned]
+ const result='<span class="result"><strong>'+(earned?'★'.repeat(earned)+' ':'')+praise+'</strong><br>'+movesText(s.n)+' · Bestleistung '+movesText(record?s.n:old)+(nextStar?'<br>'+'★'.repeat(earned+1)+' bis '+movesText(nextStar):'')+'</span>'
+ modal(title,text+result,action,()=>end?visit(next):restart(s.l+1),false)
+ const retry=document.createElement('button')
+ retry.className='repeat';retry.textContent=rated()?'Noch einmal':'Neue Version spielen'
+ retry.onclick=()=>{box.close();restart(s.l)}
+ box.append(retry)
 }
 const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms))
 const attempt=(a,b)=>play(s.b,a,b,777+s.l*10000+s.n)
@@ -472,7 +508,7 @@ $('hint').onclick=()=>{
 }
 $('undo').onclick=()=>{if(!busy&&last){s=last;last=null;hints=[];pick=-1;save();draw()}}
 $('reset').onclick=()=>{if(!busy)modal('Diese Tüte leeren?','Du bleibst in deiner Stadt.','Neu starten',()=>restart(s.l))}
-$('help').onclick=()=>{if(!busy)modal('So geht’s','Oben siehst du, was noch fehlt. Wische eine Süßigkeit zum Nachbarfeld oder tippe beide an. Sammle 3 gleiche in einer Reihe oder Spalte. Ab 4 räumst du zusätzlich eine Zeile und eine Spalte ab. Für schnelle Lösungen gibt es einen Stern. Du hast immer so viele Züge, wie du brauchst.','Verstanden',()=>{},false)}
+$('help').onclick=()=>{if(!busy)modal('So geht’s','Oben siehst du, was noch fehlt. Wische eine Süßigkeit zum Nachbarfeld oder tippe beide an. Sammle 3 gleiche in einer Reihe oder Spalte. Ab 4 räumst du zusätzlich eine Zeile und eine Spalte ab. Je weniger Züge du brauchst, desto mehr Sterne bekommst du. Tippe auf die Zuganzeige für die Sternziele und deine Bestleistung. Du hast immer so viele Züge, wie du brauchst.','Verstanden',()=>{},false)}
 function visit(c){
  let prior
  try{prior=JSON.parse(localStorage.getItem(slot(c)))}catch{}
