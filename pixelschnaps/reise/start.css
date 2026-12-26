@@ -77,3 +77,20 @@ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.
  .camp .piece,.sudoku .piece,.tour .piece{width:28%;transform:rotate(-8deg)}
 }
 @media(prefers-reduced-motion:reduce){.ticket{transition:none}}
+.feast{grid-column:1/-1;justify-self:center;display:flex;align-items:center;text-align:left;background:linear-gradient(125deg,#104340,#196955);color:#fff3ce;padding:6px 20px;gap:22px;border-radius:22px;box-shadow:0 5px #0e3c39,0 12px 22px #143f4b44;margin:0 0 15px;width:min(100%,850px)}
+.feast h2{color:#ffdc76;font:italic 900 34px/1 Georgia;letter-spacing:-.05em;margin:0}
+.feast p{margin:5px 0;font-size:15px}
+.feast strong{background:#ffcf61;color:#482f16;border-radius:28px;padding:12px 21px;margin-left:auto}
+.feast div:first-child{display:flex;align-items:center}
+.feast img{width:88px;margin:0 -8px;filter:drop-shadow(0 4px 2px #17201755)}
+.feast img:nth-child(2){transform:translateY(-8px) rotate(8deg)}
+.feast:hover strong{background:white}
+@media(max-width:900px){.feast img{width:67px}.feast{gap:15px}}
+@media(max-width:690px){
+.feast{position:relative;padding:14px 9px;gap:12px;margin:0;min-height:145px}
+.feast div:first-child{width:38%;flex:none;position:relative;justify-content:center;padding-top:21px}
+.feast img{width:62%;margin:0 -7%}
+.feast img:nth-child(2){position:absolute;top:-19%;width:57%;z-index:1}
+.feast h2{font-size:27px}.feast p{font-size:14px;margin-bottom:48px}
+.feast strong{position:absolute;left:calc(39% + 15px);bottom:12px;width:calc(61% - 32px);text-align:center;padding:9px}
+}
