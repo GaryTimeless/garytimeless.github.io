@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Europäisches Spezialitäten-Puzzle</title>
+    <style>
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8e8e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+.game-container {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+#grid-container {
+    display: grid;
+    grid-template-columns: repeat(8, 60px);
+    grid-template-rows: repeat(8, 60px);
+    gap: 5px;
+    margin: 20px auto;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    background-color: #fff;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.cell:hover {
+    transform: scale(1.1);
+}
+
+#score {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#level-complete {
+    font-size: 24px;
+    color: #4CAF50;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none;
+}
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1 id="level-title">Frankreich: Entdecke die Süßigkeiten!</h1>
+        <div id="score">Punkte: 0</div>
+        <div id="grid-container"></div>
+        <div id="level-complete" class="hidden">Level geschafft! Klicke fürs nächste Level.</div>
+    </div>
+    <script>
+// Spielvariablen
+let score = 0;
+let currentLevel = 1;
+const levels = [
+    { country: "Frankreich", items: ["🍫", "🥐", "🍬", "🍰", "🥖", "🍪", "🍩", "🍦"], rows: 8 },
+    { country: "Deutschland", items: ["🍻", "🥨", "🍩", "🍫", "🍪", "🍰", "🍖", "🌭"], rows: 8 },
+    { country: "Griechenland", items: ["🍇", "🍯", "🥙", "🍮", "🍷", "🍪", "🍢", "🍉"], rows: 8 },
+    { country: "Italien", items: ["🍕", "🍝", "🍷", "🍦", "🍅", "🧀", "🥖", "🍮"], rows: 8 },
+    { country: "Spanien", items: ["🍷", "🍤", "🍊", "🍅", "🥘", "🍫", "🍋", "🌶️"], rows: 8 }
+];
+
+// Grid erstellen
+function createGrid(level) {
+    const grid = document.getElementById("grid-container");
+    grid.innerHTML = "";
+    grid.style.gridTemplateColumns = `repeat(${level.rows}, 60px)`;
+    grid.style.gridTemplateRows = `repeat(${level.rows}, 60px)`;
+
+    for (let i = 0; i < level.rows * level.rows; i++) {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.textContent = level.items[Math.floor(Math.random() * level.items.length)];
+        cell.dataset.row = Math.floor(i / level.rows);
+        cell.dataset.col = i % level.rows;
+        cell.addEventListener("click", () => selectCell(cell));
+        grid.appendChild(cell);
+    }
+}
+
+// Zelle auswählen
+let selectedCells = [];
+function selectCell(cell) {
+    if (selectedCells.length < 2) {
+        selectedCells.push(cell);
+        cell.style.backgroundColor = "#ffeb3b";
+    }
+
+    if (selectedCells.length === 2) {
+        swapCells(selectedCells[0], selectedCells[1]);
+        selectedCells = [];
+        setTimeout(checkMatches, 500);
+    }
+}
+
+// Zellen tauschen
+function swapCells(cell1, cell2) {
+    const temp = cell1.textContent;
+    cell1.textContent = cell2.textContent;
+    cell2.textContent = temp;
+}
+
+// Matches prüfen
+function checkMatches() {
+    const cells = document.querySelectorAll(".cell");
+    let matchesFound = false;
+
+    // Horizontale Matches
+    for (let row = 0; row < currentLevel.rows; row++) {
+        for (let col = 0; col < currentLevel.rows - 2; col++) {
+            const cell1 = cells[row * currentLevel.rows + col];
+            const cell2 = cells[row * currentLevel.rows + col + 1];
+            const cell3 = cells[row * currentLevel.rows + col + 2];
+
+            if (cell1.textContent === cell2.textContent && cell2.textContent === cell3.textContent) {
+                cell1.style.backgroundColor = "#4CAF50";
+                cell2.style.backgroundColor = "#4CAF50";
+                cell3.style.backgroundColor = "#4CAF50";
+                matchesFound = true;
+                score += 10;
+                document.getElementById("score").textContent = `Punkte: ${score}`;
+            }
+        }
+    }
+
+    // Vertikale Matches
+    for (let col = 0; col < currentLevel.rows; col++) {
+        for (let row = 0; row < currentLevel.rows - 2; row++) {
+            const cell1 = cells[row * currentLevel.rows + col];
+            const cell2 = cells[(row + 1) * currentLevel.rows + col];
+            const cell3 = cells[(row + 2) * currentLevel.rows + col];
+
+            if (cell1.textContent === cell2.textContent && cell2.textContent === cell3.textContent) {
+                cell1.style.backgroundColor = "#4CAF50";
+                cell2.style.backgroundColor = "#4CAF50";
+                cell3.style.backgroundColor = "#4CAF50";
+                matchesFound = true;
+                score += 10;
+                document.getElementById("score").textContent = `Punkte: ${score}`;
+            }
+        }
+    }
+
+    if (matchesFound) {
+        setTimeout(() => {
+            cells.forEach(cell => {
+                if (cell.style.backgroundColor === "rgb(76, 175, 80)") {
+                    cell.textContent = currentLevel.items[Math.floor(Math.random() * currentLevel.items.length)];
+                    cell.style.backgroundColor = "#fff";
+                }
+            });
+            checkMatches();
+        }, 500);
+    } else {
+        document.getElementById("level-complete").classList.remove("hidden");
+    }
+}
+
+// Nächstes Level
+document.getElementById("level-complete").addEventListener("click", () => {
+    currentLevel++;
+    if (currentLevel <= levels.length) {
+        document.getElementById("level-title").textContent = `${levels[currentLevel - 1].country}: Entdecke die Spezialitäten!`;
+        document.getElementById("level-complete").classList.add("hidden");
+        createGrid(levels[currentLevel - 1]);
+    } else {
+        alert("Glückwunsch! Du hast alle Levels geschafft!");
+    }
+});
+
+// Spiel starten
+createGrid(levels[0]);
+    </script>
+</body>
+</html>
