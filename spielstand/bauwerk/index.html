@@ -1,0 +1,16 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bauwerk · KEKS.studio</title><script defer src="/spielstand/game.js"></script><style>html{padding-top:44px}</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10383a;color:#fff4db;font:600 16px system-ui}main{max-width:570px;margin:auto;padding:14px}header{background:linear-gradient(90deg,#10242eeb,transparent),url("grafik/ort1.webp") center/cover;border-radius:20px;padding:20px 16px}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #e06036}h1{font:bold clamp(28px,7vw,42px)/1 Georgia;margin:13px 0 7px;letter-spacing:-.04em}header a{color:#ffdc81;font-size:13px}section{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:12px;padding:12px 14px;border-radius:18px;background:#fff2cf;color:#153a3d}h2{font-size:20px;margin:0}nav{grid-column:span 2;display:flex;gap:7px;margin-top:10px}nav a{flex:1;background:#185859;border-radius:12px;padding:9px 0;text-align:center;color:#fff9e8;font-size:15px}span{display:block;font-size:12px;margin-top:2px;color:#ffe197}nav a:hover,nav a.done{background:#ffbf48;color:#163638}nav a:hover span,.done span{color:inherit}footer{text-align:center;font-size:14px}footer a{display:inline-block;padding:16px;text-decoration:underline}
+</style><main><header><a href="../">← Alle Spiele</a><h1>Bauwerk</h1>Alle drei Häuser in jeder Runde</header><section><h2>Leicht</h2><small>4 Lieferungen</small><nav aria-label="Leicht"><a data-save="reise.bauwerk.v2.0.0" href="spiel.html?stufe=0&amp;runde=0">Runde 1<span>0 / 3</span></a><a data-save="reise.bauwerk.v2.0.1" href="spiel.html?stufe=0&amp;runde=1">Runde 2<span>0 / 3</span></a><a data-save="reise.bauwerk.v2.0.2" href="spiel.html?stufe=0&amp;runde=2">Runde 3<span>0 / 3</span></a></nav></section><section><h2>Mittel</h2><small>6 Lieferungen</small><nav aria-label="Mittel"><a data-save="reise.bauwerk.v2.1.0" href="spiel.html?stufe=1&amp;runde=0">Runde 1<span>0 / 3</span></a><a data-save="reise.bauwerk.v2.1.1" href="spiel.html?stufe=1&amp;runde=1">Runde 2<span>0 / 3</span></a><a data-save="reise.bauwerk.v2.1.2" href="spiel.html?stufe=1&amp;runde=2">Runde 3<span>0 / 3</span></a></nav></section><section><h2>Knifflig</h2><small>8 Lieferungen</small><nav aria-label="Knifflig"><a data-save="reise.bauwerk.v2.2.0" href="spiel.html?stufe=2&amp;runde=0">Runde 1<span>0 / 3</span></a><a data-save="reise.bauwerk.v2.2.1" href="spiel.html?stufe=2&amp;runde=1">Runde 2<span>0 / 3</span></a><a data-save="reise.bauwerk.v2.2.2" href="spiel.html?stufe=2&amp;runde=2">Runde 3<span>0 / 3</span></a></nav></section><footer><a href="klassik.html">Bisherige Version weiterspielen</a></footer></main>
+<script>
+addEventListener('pageshow',()=>{
+ for(const a of document.querySelectorAll('[data-save]')){
+  try{
+   const state=JSON.parse(localStorage.getItem(a.dataset.save))
+   const n=state?.completed?.length??state?.rounds?.filter(x=>x.won).length??0
+   a.classList.toggle('done',n===3)
+   a.querySelector('span').textContent=(n===3?'✓ ':'')+n+' / 3'
+  }catch{}
+ }
+})
+</script></html>
