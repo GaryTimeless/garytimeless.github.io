@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f9">
+  <title>Elektroauto-Vergleich</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vehicles.js"></script>
+  <script defer src="comparison.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#start" aria-label="Elektroauto-Vergleich, Start">
+        <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13 2-8 12h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg></span>
+        <span>Elektroauto<span class="wordmark-light">-Vergleich</span></span>
+      </a>
+      <nav aria-label="Seitennavigation">
+        <a href="#vergleich">Vergleich</a>
+        <a href="#mein-id4" class="my-car-link">Mein ID.4 <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="start">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-image" role="img" aria-label="Zeekr 7X in einer Außenaufnahme"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> DEUTSCHLAND · DEZEMBER 2026</p>
+        <h1 id="page-title">Elektroautos<br>im Vergleich.</h1>
+        <p class="hero-description">Preise, Akkugrößen und Ladezeiten deiner<br class="desktop-break"> Auswahl. Mit deinem ID.4 als Referenz.</p>
+        <a class="hero-cta" href="#vergleich">Zur Vergleichstabelle <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="photo-caption out-link" href="https://www.zeekr.eu/de-de/models/7x" target="_blank" rel="noopener noreferrer">Zeekr 7X</a>
+    </section>
+
+    <section id="vergleich" aria-labelledby="compare-title">
+      <div class="compare-head">
+        <div>
+          <h2 id="compare-title">Fahrzeugvergleich</h2>
+          <p>Neuwagen und Gebrauchte im Vergleich mit deinem VW ID.4.</p>
+        </div>
+        <div class="controls">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg>
+            <span class="sr-only">Fahrzeug suchen</span>
+            <input id="query" type="search" placeholder="Modell suchen" autocomplete="off">
+          </label>
+          <label class="select">
+            <span class="sr-only">Hersteller filtern</span>
+            <select id="brand"><option value="">Alle Hersteller</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="kosten" class="views" role="group" aria-label="Ansicht">
+        <button data-view="spec" aria-pressed="true">Technik</button>
+        <button data-view="road" aria-pressed="false">Alltag</button>
+        <button data-view="cost" aria-pressed="false">Kosten &amp; Versicherung</button>
+      </div>
+      <section id="road" class="settings" hidden>
+        <label><input id="seats" type="checkbox"> Nur Modelle mit Stoff oder Kunstleder als Sitzoption</label>
+        <p>Autobahn mit 110 km/h laut EV Database, von voll bis leer. Sommer bei 23 °C, Winter bei −10 °C mit Heizung. Schätzwerte je Akkuvariante, ohne Reserve. Beim 7GT Business dient der Core mit 75 kWh als Vergleich.</p>
+        <p>ARTICO ist eine Ledernachbildung. Ausstattung am Fahrzeug prüfen, auch bei Lenkrad und Türverkleidung. Die Serviceorte sind Beispiele im Raum Karlsruhe. Modell antippen für Quellen und Ansprechpartner.</p>
+      </section>
+      <section id="cost" class="settings" hidden>
+        <div class="fields">
+          <label>Preisgrundlage<select id="basis"><option value="new">Listenpreis</option><option value="used">Gebrauchtangebot</option></select></label>
+          <label>Anzahlung (€)<input id="down" type="number" min="0" value="0"></label>
+          <label>Effektivzins (%)<input id="rate" type="number" min="0" max="50" step="0.01" value="4.99"></label>
+          <label>Monate<input id="months" type="number" min="2" max="120" value="48"></label>
+          <label>Schlussrate (%)<input id="balloon" type="number" min="0" max="100" value="50"></label>
+          <label>ID.4 mit Vollkasko (€/Jahr)<input id="premium" type="number" min="0" step="0.01" value="850"></label>
+          <label>Davon Extras (€/Jahr)<input id="extras" type="number" min="0" step="0.01" value="0"></label>
+        </div>
+        <p id="validation" role="alert"></p>
+        <p><strong>Versicherung</strong> · Der ADAC-Jahreswert umfasst Haftpflicht und Vollkasko bei 100 %. Die Prognose pro Jahr und Monat nutzt den oben eingetragenen ID.4-Beitrag. Die Startwerte sind Beispiele.</p>
+        <details><summary>So entstehen die Vergleichswerte</summary>
+        <p>Beispielrechnung mit monatlichen Raten und zusätzlicher Schlusszahlung am Laufzeitende. Gesamtpreis inklusive Anzahlung und Zinsen, ohne Überführung oder laufende Kosten. Die Schlussrate bezieht sich auf den Kaufpreis. Fehlende Preise werden nicht ersetzt.</p>
+        <p>Für die Jahresprognose ziehen wir die Extras vom ID.4-Beitrag ab, multiplizieren den Rest mit dem Verhältnis der ADAC-Werte von Wunschmodell und ID.4 Pure und addieren die Extras wieder. Die Monatsprognose entspricht einem Zwölftel davon. Bei Näherungen stammt der ADAC-Wert von einer ähnlichen Variante. Ohne Vergleichswert bleibt die Prognose offen. Eingaben bleiben im Browser. Die Schätzung ist kein Tarifangebot.</p>
+        <p>Gebrauchtpreise sind einzelne Inserate vom 24. und 26.12.2026. Ausstattung und Zustand können abweichen. Modell antippen für Laufleistung und Erstzulassung. Ein Strich bedeutet fehlende Daten oder eine zu hohe Anzahlung.</p></details>
+      </section>
+      <div class="comparison">
+        <div class="table-toolbar">
+          <p id="result-count" aria-live="polite"></p>
+          <p class="sort-hint">Spaltentitel sortieren · Modell öffnet Details</p>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Fahrzeugtabelle, horizontal scrollbar">
+          <table>
+            <caption class="sr-only">Sortierbare Fahrzeugdaten</caption>
+            <thead>
+              <tr>
+              </tr>
+            </thead>
+            <tbody id="vehicle-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="empty" hidden>Keine Fahrzeuge gefunden. Passe die Suche oder den Herstellerfilter an.</p>
+      </div>
+      <p class="notes">Stand Dezember 2026. Deutsche Listenpreise inkl. MwSt., vor Rabatten und Förderung. Akkuwerte sind je nach Quelle als netto, brutto oder ohne ausgewiesene Bezugsgröße angegeben. Heckvolumen bei aufgestellter Rückbank. Ladezeiten laut Datenblatt, beim eigenen ID.4 aus einem Ladestopp geschätzt.</p>
+      <p class="notes"><strong>Privatleasing:</strong> 48 Monate, 25.000 km/Jahr, 0 € Sonderzahlung. Die Bruttorate enthält die auf die Laufzeit umgelegten Überführungskosten. Die Bundesprämie ist nicht eingerechnet. Angebote sind Momentaufnahmen. Ein Strich steht für einen fehlenden Vergleichspreis.</p>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Elektroauto-Vergleich</span>
+    <a href="#start">Nach oben ↑</a>
+  </footer>
+
+  <dialog id="vehicle-dialog" aria-labelledby="detail-title">
+    <article>
+      <button type="button" class="dialog-close" aria-label="Details schließen">×</button>
+      <img class="detail-photo" alt="">
+      <div class="detail-body">
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+        <dl id="detail-specs"></dl>
+        <div class="detail-links" id="detail-links"></div>
+        <p id="photo-credit" class="photo-credit" hidden></p>
+      </div>
+    </article>
+  </dialog>
+  <noscript>Aktiviere JavaScript in deinem Browser, um die Vergleichstabelle zu nutzen.</noscript>
+</body>
+</html>
